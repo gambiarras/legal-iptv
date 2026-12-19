@@ -109,6 +109,74 @@ class CuratedTextTest(unittest.TestCase):
     def fetch(self, **kwargs):
         return fetch_channels(self.client, cache_dir=self.cache, now=NOW, **kwargs)
 
+    def test_partial_feed_selects_only_unique_reviewed_media_and_retries(self):
+        other = {**ENTRY, "id": "extra.other", "match_name": "Other"}
+        self.sources[0]["entries"] = [other, ENTRY]
+        self.rules.append({**RULE, "channel_id": other["id"]})
+        text = TEXT.replace(URL, "https://wrong.example.invalid/x.m3u8\nfonte: " + URL)
+        self.response.iter_content.side_effect = lambda _: iter([text.encode()])
+        errors = {}
+        channels = self.fetch(partial_errors=errors)
+        self.assertEqual([item.id for item in channels], [ENTRY["id"]])
+        self.assertEqual(channels[0].stream_url, URL)
+        self.assertEqual(set(errors), {"curated_text"})
+        path = self.cache / "curated_1.json"
+        self.assertEqual(list(json.loads(path.read_text())["entries"]), [ENTRY["id"]])
+        with self.assertRaises(CuratedTextUnavailable):
+            self.fetch(cache_only=True)
+        self.assertEqual(self.fetch(cache_only=True, partial_errors={})[0].id, ENTRY["id"])
+        self.client.session.get.assert_called_once()
+        full = TEXT + TEXT.replace("Remote Sample", "Other")
+        self.response.iter_content.side_effect = lambda _: iter([full.encode()])
+        errors = {}
+        self.assertEqual(
+            [item.id for item in self.fetch(partial_errors=errors)],
+            [other["id"], ENTRY["id"]],
+        )
+        self.assertFalse(errors)
+        saved = path.read_bytes()
+        self.response.iter_content.side_effect = lambda _: iter([text.encode()])
+        retained = fetch_channels(
+            self.client, cache_dir=self.cache, now=NOW + timedelta(hours=1),
+            partial_errors=errors,
+        )
+        self.assertEqual(len(retained), 2)
+        self.assertEqual(path.read_bytes(), saved)
+
+    def test_partial_feed_skips_conflicts_without_weakening_other_checks(self):
+        source = load_sources()[0]
+        for text in (
+            TEXT + TEXT,
+            TEXT + "logo: other\n",
+            TEXT + "invalid\n",
+            TEXT + "fonte: " + URL.replace(TOKEN, "b" * 32),
+            TEXT.replace(TOKEN, "invalid"),
+            TEXT.replace("categoria:", "other:"),
+        ):
+            with self.subTest(case=len(text)):
+                self.assertEqual(parse_source(text, source, allow_partial=True), [])
+        self.sources[0]["entries"] = []
+        with self.assertRaises(CuratedTextUnavailable):
+            self.fetch(partial_errors={})
+
+    def test_missing_optional_feed_keeps_manual_channels_and_cache_only_stays_offline(self):
+        from legal_iptv.sources import extra_channels
+
+        manual = {"id": "manual", "name": "Manual", "url": "https://example.invalid/a.m3u8"}
+        self.client.session.get.side_effect = requests.HTTPError("private-value")
+        with patch("legal_iptv.sources.extra_channels.load_resource", return_value=[manual]):
+            for cache_only in (True, False):
+                errors = {}
+                with self.assertLogs("legal_iptv.sources.curated_text", "WARNING") as logs:
+                    items = extra_channels.fetch_channels(
+                        client=self.client, cache_dir=self.cache, cache_only=cache_only,
+                        partial_errors=errors,
+                    )
+                self.assertEqual([item.id for item in items], ["manual"])
+                self.assertIn("curated_text", errors)
+                self.assertNotIn("private-value", str(logs.output) + str(errors))
+        self.client.session.get.assert_called_once()
+
     def test_only_exact_allowlist_entries_are_imported_with_configured_identity_and_no_fake_expiry(
         self,
     ):
@@ -452,7 +520,7 @@ class CuratedTextTest(unittest.TestCase):
                 json.dumps(
                     {
                         "version": 3,
-                        "generated_at": NOW.isoformat(),
+                        "generated_at": datetime.now(UTC).isoformat(),
                         "base_reference_channels": [f"Other {i}" for i in range(25)],
                         "directory_catalog_channels": [],
                     }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import time
 from collections.abc import Mapping
@@ -157,18 +158,33 @@ def _channel(
     return channel
 
 
-def parse_source(text: str, source: CuratedSource) -> list[Channel]:
-    """Scan the bounded feed without retaining entries outside the exact allowlist."""
+def parse_source(
+    text: str, source: CuratedSource, *, allow_partial: bool = False
+) -> list[Channel]:
+    """Keep only unambiguous, reviewed channels in configured order."""
     allowlist = {entry.match_name: entry for entry in source.entries}
     found: dict[str, Channel] = {}
+    seen: set[str] = set()
     fields: dict[str, str] = {}
+    alternatives: set[str] = set()
     current: CuratedEntry | None = None
 
     def flush() -> None:
-        if current is not None:
-            if current.id in found:
-                raise ValueError("Duplicate curated text channel")
-            found[current.id] = _channel(current, fields, source)
+        if current is None:
+            return
+        match = None
+        for url in alternatives:
+            try:
+                candidate = _channel(current, {**fields, "fonte": url}, source)
+            except ValueError:
+                if not allow_partial:
+                    raise
+                continue
+            if match is not None:
+                return  # Multiple distinct approved options are ambiguous.
+            match = candidate
+        if match is not None:
+            found[current.id] = match
 
     for raw in text.splitlines():
         line = raw.strip()
@@ -176,22 +192,40 @@ def parse_source(text: str, source: CuratedSource) -> list[Channel]:
             continue
         key, separator, value = line.partition(":")
         if not separator:
-            if current is not None:
+            if current is not None and not allow_partial:
                 raise ValueError("Malformed curated text entry")
+            current = None
             continue
         key, value = key.strip().casefold(), value.strip()
         if key == "canal":
             flush()
             current = allowlist.get(value)
-            fields = {"canal": value} if current is not None else {}
+            if current is not None:
+                if current.id in seen:
+                    if not allow_partial:
+                        raise ValueError("Duplicate curated text channel")
+                    found.pop(current.id, None)
+                    current = None
+                    continue
+                seen.add(current.id)
+                fields = {"canal": value}
+                alternatives = set()
         elif current is not None and key in FIELDS:
-            if key in fields:
-                raise ValueError("Duplicate curated text field")
-            fields[key] = value
+            if key == "fonte" and (allow_partial or not alternatives):
+                if len(alternatives) >= 32:
+                    current = None
+                else:
+                    alternatives.add(value)
+            elif key in fields or key == "fonte":
+                if not allow_partial:
+                    raise ValueError("Duplicate curated text field")
+                current = None
+            else:
+                fields[key] = value
     flush()
-    if len(found) != len(source.entries):
+    if not allow_partial and len(found) != len(source.entries):
         raise ValueError("Curated text source is incomplete")
-    return [found[entry.id] for entry in source.entries]
+    return [found[entry.id] for entry in source.entries if entry.id in found]
 
 
 def _download(client: HttpClient, url: str) -> str:
@@ -239,7 +273,7 @@ def _download(client: HttpClient, url: str) -> str:
 
 
 def _cached(
-    path: Path, source: CuratedSource, now: datetime
+    path: Path, source: CuratedSource, now: datetime, *, allow_partial: bool = False
 ) -> tuple[list[Channel], str, float] | None:
     try:
         if path.is_symlink() or path.stat().st_size > MAX_BYTES:
@@ -252,11 +286,15 @@ def _cached(
         if observed.tzinfo is None or not 0 <= age <= LKG_SECONDS:
             return None
         rows = data["entries"]
-        if not isinstance(rows, dict) or set(rows) != {
-            entry.id for entry in source.entries
-        }:
+        expected = {entry.id for entry in source.entries}
+        if not isinstance(rows, dict) or not rows or not rows.keys() <= expected:
             return None
-        channels = [_channel(entry, rows[entry.id], source) for entry in source.entries]
+        if not allow_partial and rows.keys() != expected:
+            return None
+        channels = [
+            _channel(entry, rows[entry.id], source)
+            for entry in source.entries if entry.id in rows
+        ]
         return channels, observed.isoformat(), age
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return None
@@ -300,7 +338,19 @@ def fetch_channels(
     cache_dir: Path,
     cache_only: bool = False,
     now: datetime | None = None,
+    partial_errors: dict[str, str] | None = None,
 ) -> list[Channel]:
+    """A caller collecting partial errors can continue with verified subsets."""
+    allow_partial = partial_errors is not None
+
+    def degraded(count: int, expected: int, reason: str) -> None:
+        if partial_errors is not None:
+            partial_errors["curated_text"] = "Incomplete curated text discovery"
+            logging.getLogger(__name__).warning(
+                "Curated text degraded reason=%s selected=%d expected=%d",
+                reason, count, expected,
+            )
+
     try:
         sources = load_sources()
     except (ValueError, TypeError, KeyError):
@@ -315,37 +365,50 @@ def fetch_channels(
     _prune(cache_dir, sources, now)
     for source in sources:
         path = cache_dir / (source.id + ".json")
-        cached = _cached(path, source, now)
-        if cached is not None and (cache_only or cached[2] <= TTL_SECONDS):
+        expected = len(source.entries)
+        cached = _cached(path, source, now, allow_partial=allow_partial)
+        if cached is not None and (
+            cache_only or (cached[2] <= TTL_SECONDS and len(cached[0]) == expected)
+        ):
+            if len(cached[0]) < expected:
+                degraded(len(cached[0]), expected, "partial_cache")
             channels.extend(cached[0])
             continue
         if cache_only or client is None:
+            if allow_partial:
+                degraded(0, expected, "cache_unavailable")
+                continue
             raise CuratedTextUnavailable("Curated text source cache is unavailable")
         try:
-            selected = parse_source(_download(client, source.url), source)
-        except (
-            requests.RequestException,
-            Urllib3HTTPError,
-            OSError,
-            ValueError,
-            TypeError,
-            UnicodeError,
-        ):
-            retained = _cached(path, source, fixed_now or datetime.now(UTC))
-            if retained is not None:
+            selected = parse_source(
+                _download(client, source.url), source, allow_partial=allow_partial
+            )
+        except (requests.RequestException, Urllib3HTTPError, OSError, ValueError, TypeError):
+            selected = []
+        if len(selected) < expected:
+            retained = _cached(
+                path, source, fixed_now or datetime.now(UTC), allow_partial=allow_partial
+            )
+            if retained and (not selected or len(retained[0]) == expected):
+                degraded(len(retained[0]), expected, "last_good")
                 channels.extend(retained[0])
                 continue
-            raise CuratedTextUnavailable(
-                "Curated text source has no complete usable snapshot"
-            ) from None
+            if not allow_partial:
+                raise CuratedTextUnavailable(
+                    "Curated text source has no complete usable snapshot"
+                ) from None
+            degraded(len(selected), expected, "incomplete_feed")
+            if not selected:
+                continue
+        by_id = {channel.id: channel for channel in selected}
         entries: dict[str, dict[str, str]] = {
             entry.id: {
                 "canal": entry.match_name,
-                "fonte": channel.stream_url,
-                "logo": channel.logo,
+                "fonte": by_id[entry.id].stream_url,
+                "logo": by_id[entry.id].logo,
                 "categoria": entry.group,
             }
-            for entry, channel in zip(source.entries, selected)
+            for entry in source.entries if entry.id in by_id
         }
         payload = {
             "version": 1,

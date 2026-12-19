@@ -21,7 +21,8 @@ def _removed_records(path: Path | None) -> dict[str, dict]:
 
 def fetch_channels(removed_file: Path | None = None, *, include_removed: bool = False,
                    client: HttpClient | None = None, cache_only: bool = False,
-                   cache_dir: Path | None = None) -> list[Channel]:
+                   cache_dir: Path | None = None,
+                   partial_errors: dict[str, str] | None = None) -> list[Channel]:
     raw = load_resource("extra_channels.json")
 
     removed_records = _removed_records(removed_file)
@@ -57,5 +58,5 @@ def fetch_channels(removed_file: Path | None = None, *, include_removed: bool = 
         ))
     channels.extend(curated_text.fetch_channels(
         client, cache_dir=cache_dir or (removed_file.parent if removed_file is not None else Path.cwd()) / ".cache" / "curated-text",
-        cache_only=cache_only))
+        cache_only=cache_only, partial_errors=partial_errors))
     return channels
