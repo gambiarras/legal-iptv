@@ -131,6 +131,7 @@ def _collect_phase(
                     cache_dir=config.public_catalog_cache_file.parent
                     / ".cache"
                     / "curated-text",
+                    partial_errors=source_errors,
                 ),
                 source_errors,
             ),
@@ -470,7 +471,9 @@ def _run_aggregation(config: AppConfig) -> None:
         playlist_configuration = load_playlist_configuration(config.profile_config_file)
         collection = _collect_phase(config, client, timings, source_errors)
         all_channels = collection.channels
-        if config.validation_due_only and source_errors:
+        if not all_channels and "curated_text" in source_errors:
+            raise CuratedTextUnavailable("No usable channels after partial discovery")
+        if config.validation_due_only and source_errors.keys() - {"curated_text"}:
             raise RuntimeError(
                 "Due-only validation requires intact local source caches"
             )
@@ -576,6 +579,8 @@ def _run_aggregation(config: AppConfig) -> None:
 
         guide = _guide_phase(config, client, selected, xmltv_aliases, timings, ledger)
         selected = guide.channels
+        if not selected and "curated_text" in source_errors:
+            raise CuratedTextUnavailable("No verified channels after partial discovery")
         for channel in selected:
             ledger.record(channel, "selected", "publication")
         _publish_phase(
