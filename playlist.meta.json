@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-26T20:52:09.311305+00:00",
-  "total_input_channels": 638,
-  "selected_channels": 329,
-  "extra_channels": 46,
-  "public_catalog_channels": 399,
-  "live_stream_catalog_channels": 193,
+  "generated_at": "2026-12-26T16:22:06.291387+00:00",
+  "total_input_channels": 554,
+  "selected_channels": 316,
+  "extra_channels": 42,
+  "public_catalog_channels": 331,
+  "live_stream_catalog_channels": 181,
   "contract_version": 1,
-  "catalog_input_sha256": "f6a9f4bb484d8a77b742c8ae6def01c0abad1610d3f2a25a5958fb9750500d10",
+  "catalog_input_sha256": "36b87876ff0bab851f9cc0a172fcd163ae437e55afa5dfb208fcd1e89ae03770",
   "decision_counts": {
-    "transport_ineligible": 38,
-    "unavailable": 218,
-    "media_unconfirmed": 4,
-    "deduplicated": 49,
-    "selected": 329
+    "transport_ineligible": 29,
+    "unavailable": 170,
+    "media_unconfirmed": 2,
+    "deduplicated": 37,
+    "selected": 316
   },
   "selection_decisions": [
     {
@@ -104,7 +104,7 @@
       "category_rule": ""
     },
     {
-      "id": "BRCartoonNetworkvideos.br.qMqo8mtE1XI",
+      "id": "BRCartoonNetworkvideos.br.dSr19uee_Vk",
       "logical_id": "BRCartoonNetworkvideos.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -115,10 +115,10 @@
       "category_rule": ""
     },
     {
-      "id": "Caze.tv.9lcWYyhlTVQ",
-      "logical_id": "Caze.tv",
+      "id": "BRCartoonNetworkvideos.br.YaE3-W62zOU",
+      "logical_id": "BRCartoonNetworkvideos.br",
       "provider": "video_platform",
-      "group": "Esportes",
+      "group": "Infantil",
       "reason": "transport_ineligible",
       "phase": "eligibility",
       "category_origin": "",
@@ -126,106 +126,7 @@
       "category_rule": ""
     },
     {
-      "id": "Caze.tv.dASnIbujkBc",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.h-fp2h7UOns",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.Jtqi_cW0EJM",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.lwy1aTGEzxw",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.mNtB4XCk1NE",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.pqGgFfGUcFU",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.QLMYhEXsyYY",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.QrOM2f9cwzA",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "Caze.tv.uko5Zl0zG74",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "classic-mr-bean.tv.mF3s5-6mIH4",
+      "id": "classic-mr-bean.tv.RRRNRoHZDOM",
       "logical_id": "classic-mr-bean.tv",
       "provider": "video_platform",
       "group": "Séries",
@@ -236,7 +137,7 @@
       "category_rule": ""
     },
     {
-      "id": "CNNbrasil.tv.ZH1dIfVUEkI",
+      "id": "CNNbrasil.tv.Jc9XuTZUTfk",
       "logical_id": "CNNbrasil.tv",
       "provider": "video_platform",
       "group": "Notícias",
@@ -247,7 +148,18 @@
       "category_rule": ""
     },
     {
-      "id": "DiarioTVTeresopolis.br.gSCQJkqMQBU",
+      "id": "CNNbrasil.tv.ND-3Opi-wD4",
+      "logical_id": "CNNbrasil.tv",
+      "provider": "video_platform",
+      "group": "Notícias",
+      "reason": "transport_ineligible",
+      "phase": "eligibility",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "DiarioTVTeresopolis.br.c7oM4aJ1doU",
       "logical_id": "DiarioTVTeresopolis.br",
       "provider": "video_platform",
       "group": "Variedades",
@@ -258,7 +170,7 @@
       "category_rule": ""
     },
     {
-      "id": "DiarioTVTeresopolis.br.M1GdwHvRXK8",
+      "id": "DiarioTVTeresopolis.br.gSdQ9aaLvHg",
       "logical_id": "DiarioTVTeresopolis.br",
       "provider": "video_platform",
       "group": "Variedades",
@@ -280,7 +192,7 @@
       "category_rule": ""
     },
     {
-      "id": "JovemPanNews.br.mA1Pa9MHxPI",
+      "id": "JovemPanNews.br.sFKiQyoQuic",
       "logical_id": "JovemPanNews.br",
       "provider": "video_platform",
       "group": "Notícias",
@@ -291,7 +203,7 @@
       "category_rule": ""
     },
     {
-      "id": "mr-bean.tv.oPonPGALYaU",
+      "id": "mr-bean.tv.FL4boYmqbiM",
       "logical_id": "mr-bean.tv",
       "provider": "video_platform",
       "group": "Séries",
@@ -302,7 +214,7 @@
       "category_rule": ""
     },
     {
-      "id": "mr-bean.tv.S_71wzZMf0M",
+      "id": "mr-bean.tv.uQLlxi4qBfg",
       "logical_id": "mr-bean.tv",
       "provider": "video_platform",
       "group": "Séries",
@@ -313,7 +225,7 @@
       "category_rule": ""
     },
     {
-      "id": "pica-pau.br.mUB69Xk0qwY",
+      "id": "pica-pau.br.cDY37TwKT2I",
       "logical_id": "pica-pau.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -324,7 +236,7 @@
       "category_rule": ""
     },
     {
-      "id": "pica-pau.br.U0T0obz7nxs",
+      "id": "pica-pau.br.VtpjL-JTyxw",
       "logical_id": "pica-pau.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -335,7 +247,7 @@
       "category_rule": ""
     },
     {
-      "id": "PowerRangersTV.br.cQHlHWNg5zA",
+      "id": "PowerRangersTV.br.8wjwg5nmRvs",
       "logical_id": "PowerRangersTV.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -346,18 +258,7 @@
       "category_rule": ""
     },
     {
-      "id": "RecordNews.br.EG1k8_-PGDE",
-      "logical_id": "RecordNews.br",
-      "provider": "video_platform",
-      "group": "Notícias",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordNews.br.m1nEPhOY5To",
+      "id": "RecordNews.br.bhOKZQ3KQ8I",
       "logical_id": "RecordNews.br",
       "provider": "video_platform",
       "group": "Notícias",
@@ -379,7 +280,7 @@
       "category_rule": ""
     },
     {
-      "id": "SBTNacional.br.rlAokGV5RtU",
+      "id": "SBTNacional.br.VwWqQhXR1hY",
       "logical_id": "SBTNacional.br",
       "provider": "video_platform",
       "group": "Variedades",
@@ -390,7 +291,7 @@
       "category_rule": ""
     },
     {
-      "id": "tres-espias-demais.br.nfs5DPFMrcc",
+      "id": "tres-espias-demais.br.ciCjbwhcblM",
       "logical_id": "tres-espias-demais.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -401,7 +302,7 @@
       "category_rule": ""
     },
     {
-      "id": "tres-espias-demais.br.QdS8a_zUuk0",
+      "id": "tres-espias-demais.br.rQRRrR6BG1E",
       "logical_id": "tres-espias-demais.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -412,7 +313,7 @@
       "category_rule": ""
     },
     {
-      "id": "tres-espias-demais.br.VikYJ5l3XsM",
+      "id": "tres-espias-demais.br.UeMtFJb8HPs",
       "logical_id": "tres-espias-demais.br",
       "provider": "video_platform",
       "group": "Infantil",
@@ -423,7 +324,7 @@
       "category_rule": ""
     },
     {
-      "id": "tvc-youtube.tv.sD5IUquF-6c",
+      "id": "tvc-youtube.tv.-zA7faHMeHo",
       "logical_id": "tvc-youtube.tv",
       "provider": "video_platform",
       "group": "Variedades",
@@ -643,17 +544,6 @@
       "category_rule": ""
     },
     {
-      "id": "NovaTVI.br",
-      "logical_id": "channel:novatvipetropolis",
-      "provider": "extra",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "Kanade.br",
       "logical_id": "channel:kanade",
       "provider": "extra",
@@ -731,17 +621,6 @@
       "category_rule": ""
     },
     {
-      "id": "AgroBrasilTV.br",
-      "logical_id": "channel:feed:public_catalog%3AAgroBrasilTV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Outdoor",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "AgroCanal.br",
       "logical_id": "channel:feed:public_catalog%3AAgroCanal.br%3ASD",
       "provider": "public_catalog",
@@ -797,17 +676,6 @@
       "category_rule": ""
     },
     {
-      "id": "AugeTV.br",
-      "logical_id": "channel:feed:public_catalog%3AAugeTV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "Band.br",
       "logical_id": "channel:feed:public_catalog%3ABand.br%3ASD",
       "provider": "public_catalog",
@@ -823,17 +691,6 @@
       "logical_id": "channel:feed:public_catalog%3ABand.br%3ASD",
       "provider": "public_catalog",
       "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "BandNews.br",
-      "logical_id": "channel:feed:public_catalog%3ABandNews.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -874,21 +731,10 @@
       "category_rule": ""
     },
     {
-      "id": "BemMelhor.br",
-      "logical_id": "channel:feed:public_catalog%3ABemMelhor.br%3ASD",
+      "id": "BoasNovas.br",
+      "logical_id": "channel:feed:public_catalog%3ABoasNovas.br%3ASD",
       "provider": "public_catalog",
       "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "BR8TV.br",
-      "logical_id": "channel:feed:public_catalog%3ABR8TV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -922,17 +768,6 @@
       "logical_id": "channel:feed:public_catalog%3ACanaldoCriador.br%3ASD",
       "provider": "public_catalog",
       "group": "Outdoor",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "CanaldoInter.br",
-      "logical_id": "channel:feed:public_catalog%3ACanaldoInter.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Esportes",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1006,43 +841,21 @@
       "category_rule": ""
     },
     {
-      "id": "CanalSete.br",
-      "logical_id": "channel:feed:public_catalog%3ACanalSete.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "CanalSTART.br",
-      "logical_id": "channel:feed:public_catalog%3ACanalSTART.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "CINDIETV.br",
-      "logical_id": "channel:feed:public_catalog%3ACINDIETV.br%3AHD",
-      "provider": "public_catalog",
-      "group": "Filmes",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "CinturaoVerde.br",
       "logical_id": "channel:feed:public_catalog%3ACinturaoVerde.br%3ASD",
       "provider": "public_catalog",
       "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "CNNBrasil.br",
+      "logical_id": "channel:feed:public_catalog%3ACNNBrasil.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Notícias",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1094,10 +907,10 @@
       "category_rule": ""
     },
     {
-      "id": "DemaisTV.br",
-      "logical_id": "channel:feed:public_catalog%3ADemaisTV.br%3ASD",
+      "id": "ElementalChannel.br",
+      "logical_id": "channel:feed:public_catalog%3AElementalChannel.br%3ASD",
       "provider": "public_catalog",
-      "group": "Variedades",
+      "group": "Entretenimento",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1105,10 +918,10 @@
       "category_rule": ""
     },
     {
-      "id": "ElementalChannel.br",
-      "logical_id": "channel:feed:public_catalog%3AElementalChannel.br%3ASD",
+      "id": "ESPN.br",
+      "logical_id": "channel:feed:public_catalog%3AESPN.br%3ASD",
       "provider": "public_catalog",
-      "group": "Entretenimento",
+      "group": "Esportes",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1138,10 +951,10 @@
       "category_rule": ""
     },
     {
-      "id": "EUTV.br",
-      "logical_id": "channel:feed:public_catalog%3AEUTV.br%3ASD",
+      "id": "ESPN3.br",
+      "logical_id": "channel:feed:public_catalog%3AESPN3.br%3ASD",
       "provider": "public_catalog",
-      "group": "Variedades",
+      "group": "Esportes",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1149,10 +962,21 @@
       "category_rule": ""
     },
     {
-      "id": "FishTV.br",
-      "logical_id": "channel:feed:public_catalog%3AFishTV.br%3ASD",
+      "id": "ESPN4.br",
+      "logical_id": "channel:feed:public_catalog%3AESPN4.br%3ASD",
       "provider": "public_catalog",
-      "group": "Outdoor",
+      "group": "Esportes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "EUTV.br",
+      "logical_id": "channel:feed:public_catalog%3AEUTV.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1215,17 +1039,6 @@
       "category_rule": ""
     },
     {
-      "id": "GloobWeb.br",
-      "logical_id": "channel:feed:public_catalog%3AGloobWeb.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Infantil",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "GNT.br",
       "logical_id": "channel:feed:public_catalog%3AGNT.br%3ASD",
       "provider": "public_catalog",
@@ -1259,28 +1072,6 @@
       "category_rule": ""
     },
     {
-      "id": "LaboralTV.br",
-      "logical_id": "channel:feed:public_catalog%3ALaboralTV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Negócios",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "LiderTV.br",
-      "logical_id": "channel:feed:public_catalog%3ALiderTV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "MBCBrasilTV.br",
       "logical_id": "channel:feed:public_catalog%3AMBCBrasilTV.br%3ASD",
       "provider": "public_catalog",
@@ -1296,28 +1087,6 @@
       "logical_id": "channel:feed:public_catalog%3AMKKWebTV.br%3ASD",
       "provider": "public_catalog",
       "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "NickOnlineBobEsponja.br",
-      "logical_id": "channel:feed:public_catalog%3ANickOnlineBobEsponja.br%3AHD",
-      "provider": "public_catalog",
-      "group": "Animação",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "NSports.br",
-      "logical_id": "channel:feed:public_catalog%3ANSports.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Esportes",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1402,127 +1171,6 @@
       "category_rule": ""
     },
     {
-      "id": "RecordNews.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordNews.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordNews.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordNews.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordNews.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordNews.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordRS.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordRS.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVBelem.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVBelem.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVBrasilia.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVBrasilia.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVGoias.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVGoias.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVItapoan.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVItapoan.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVRio.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVRio.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordTVSaoPaulo.br",
-      "logical_id": "channel:feed:public_catalog%3ARecordTVSaoPaulo.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RedeBrasil.br",
-      "logical_id": "channel:feed:public_catalog%3ARedeBrasil.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "RedeBrasil.br",
       "logical_id": "channel:feed:public_catalog%3ARedeBrasil.br%3ASD",
       "provider": "public_catalog",
@@ -1567,39 +1215,6 @@
       "category_rule": ""
     },
     {
-      "id": "RedeMetropole.br",
-      "logical_id": "channel:feed:public_catalog%3ARedeMetropole.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RedeNGT.br",
-      "logical_id": "channel:feed:public_catalog%3ARedeNGT.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Entretenimento",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RedePremiumTV.br",
-      "logical_id": "channel:feed:public_catalog%3ARedePremiumTV.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Entretenimento",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "RedeRC.br",
       "logical_id": "channel:feed:public_catalog%3ARedeRC.br%3ASD",
       "provider": "public_catalog",
@@ -1626,17 +1241,6 @@
       "logical_id": "channel:feed:public_catalog%3ARedeVida.br%3ASD",
       "provider": "public_catalog",
       "group": "Religião",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RetroCartoon.br",
-      "logical_id": "channel:feed:public_catalog%3ARetroCartoon.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Clássico",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1732,8 +1336,8 @@
       "category_rule": ""
     },
     {
-      "id": "SBTRondonopolis.br",
-      "logical_id": "channel:feed:public_catalog%3ASBTRondonopolis.br%3ASD",
+      "id": "SBTNacional.br",
+      "logical_id": "channel:feed:public_catalog%3ASBTNacional.br%3ASD",
       "provider": "public_catalog",
       "group": "Variedades",
       "reason": "unavailable",
@@ -1743,10 +1347,10 @@
       "category_rule": ""
     },
     {
-      "id": "SeriesClassic.br",
-      "logical_id": "channel:feed:public_catalog%3ASeriesClassic.br%3ASD",
+      "id": "SBTRondonopolis.br",
+      "logical_id": "channel:feed:public_catalog%3ASBTRondonopolis.br%3ASD",
       "provider": "public_catalog",
-      "group": "Séries",
+      "group": "Variedades",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1790,7 +1394,7 @@
       "id": "SonyChannel.br",
       "logical_id": "channel:feed:public_catalog%3ASonyChannel.br%3ASD",
       "provider": "public_catalog",
-      "group": "Variedades",
+      "group": "Entretenimento",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -1811,17 +1415,6 @@
     {
       "id": "SporTV2.br",
       "logical_id": "channel:feed:public_catalog%3ASporTV2.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Esportes",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "SporTV3.br",
-      "logical_id": "channel:feed:public_catalog%3ASporTV3.br%3ASD",
       "provider": "public_catalog",
       "group": "Esportes",
       "reason": "unavailable",
@@ -1875,28 +1468,6 @@
       "category_rule": ""
     },
     {
-      "id": "TVAdorar.br",
-      "logical_id": "channel:feed:public_catalog%3ATVAdorar.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "TVAFolha.br",
-      "logical_id": "channel:feed:public_catalog%3ATVAFolha.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Notícias",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "TVAparecida.br",
       "logical_id": "channel:feed:public_catalog%3ATVAparecida.br%3ASD",
       "provider": "public_catalog",
@@ -1941,8 +1512,8 @@
       "category_rule": ""
     },
     {
-      "id": "TVBirigui.br",
-      "logical_id": "channel:feed:public_catalog%3ATVBirigui.br%3ASD",
+      "id": "TVBahia.br",
+      "logical_id": "channel:feed:public_catalog%3ATVBahia.br%3AHD",
       "provider": "public_catalog",
       "group": "Variedades",
       "reason": "unavailable",
@@ -1996,10 +1567,10 @@
       "category_rule": ""
     },
     {
-      "id": "TVCamara2.br",
-      "logical_id": "channel:feed:public_catalog%3ATVCamara2.br%3ASD",
+      "id": "TVBrasilOeste.br",
+      "logical_id": "channel:feed:public_catalog%3ATVBrasilOeste.br%3ASD",
       "provider": "public_catalog",
-      "group": "Legislativo",
+      "group": "Variedades",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -2011,39 +1582,6 @@
       "logical_id": "channel:feed:public_catalog%3ATVCamaraSalvador.br%3ASD",
       "provider": "public_catalog",
       "group": "Legislativo",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "TVCarioca.br",
-      "logical_id": "channel:feed:public_catalog%3ATVCarioca.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "TVCidadedePetropolis.br",
-      "logical_id": "channel:feed:public_catalog%3ATVCidadedePetropolis.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "TVCRio.br",
-      "logical_id": "channel:feed:public_catalog%3ATVCRio.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
       "reason": "unavailable",
       "phase": "validation",
       "category_origin": "",
@@ -2139,17 +1677,6 @@
       "category_rule": ""
     },
     {
-      "id": "TVDifusoraLeste.br",
-      "logical_id": "channel:feed:public_catalog%3ATVDifusoraLeste.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Variedades",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "TVDigitalBirigui.br",
       "logical_id": "channel:feed:public_catalog%3ATVDigitalBirigui.br%3ASD",
       "provider": "public_catalog",
@@ -2205,8 +1732,19 @@
       "category_rule": ""
     },
     {
-      "id": "TVEvangelizar.br",
-      "logical_id": "channel:feed:public_catalog%3ATVEvangelizar.br%3ASD",
+      "id": "TVGazeta.br",
+      "logical_id": "channel:feed:public_catalog%3ATVGazeta.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVGideoes.br",
+      "logical_id": "channel:feed:public_catalog%3ATVGideoes.br%3ASD",
       "provider": "public_catalog",
       "group": "Religião",
       "reason": "unavailable",
@@ -2214,44 +1752,508 @@
       "category_origin": "",
       "category_reason": "",
       "category_rule": ""
+    },
+    {
+      "id": "TVGloboSaoPaulo.br",
+      "logical_id": "channel:feed:public_catalog%3ATVGloboSaoPaulo.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVGloboSaoPaulo.br",
+      "logical_id": "channel:feed:public_catalog%3ATVGloboSaoPaulo.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVInterlagos.br",
+      "logical_id": "channel:feed:public_catalog%3ATVInterlagos.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMackenzie.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMackenzie.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Educação",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticComedy.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticComedy.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Comédia",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticCrafts.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticCrafts.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticFacebook.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticFacebook.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticFight.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticFight.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Esportes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticFunny.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticFunny.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVMaticTikTok.br",
+      "logical_id": "channel:feed:public_catalog%3ATVMaticTikTok.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVNatal.br",
+      "logical_id": "channel:feed:public_catalog%3ATVNatal.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVProfissao.br",
+      "logical_id": "channel:feed:public_catalog%3ATVProfissao.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVRaTimBum.br",
+      "logical_id": "channel:feed:public_catalog%3ATVRaTimBum.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "UniTVPortoAlegre.br",
+      "logical_id": "channel:feed:public_catalog%3AUniTVPortoAlegre.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Educação",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "VRTChannel.br",
+      "logical_id": "channel:feed:public_catalog%3AVRTChannel.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Entretenimento",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.101",
+      "logical_id": "channel:redemetropole",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.103",
+      "logical_id": "channel:bstv",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.129",
+      "logical_id": "channel:redemariana",
+      "provider": "rest_catalog_1",
+      "group": "Religião",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.130",
+      "logical_id": "channel:redecidade",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.133",
+      "logical_id": "channel:estv",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.15",
+      "logical_id": "channel:filmeliertv",
+      "provider": "rest_catalog_1",
+      "group": "Filmes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.155",
+      "logical_id": "channel:kpoptvplay",
+      "provider": "rest_catalog_1",
+      "group": "Música",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.158",
+      "logical_id": "channel:tvcruzeirodobrasil",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.159",
+      "logical_id": "channel:atriostv",
+      "provider": "rest_catalog_1",
+      "group": "Religião",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.162",
+      "logical_id": "channel:tv131virtual",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.165",
+      "logical_id": "channel:redeclassic",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.166",
+      "logical_id": "channel:tvnovelas",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.167",
+      "logical_id": "channel:latv",
+      "provider": "rest_catalog_1",
+      "group": "Infantil",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.20",
+      "logical_id": "channel:cineclassicosdecinema",
+      "provider": "rest_catalog_1",
+      "group": "Filmes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.33",
+      "logical_id": "channel:sbtsp",
+      "provider": "rest_catalog_1",
+      "group": "TV Aberta",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.38",
+      "logical_id": "channel:adrenalinapuratv",
+      "provider": "rest_catalog_1",
+      "group": "Filmes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.39",
+      "logical_id": "channel:ontv",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.40",
+      "logical_id": "channel:nsports",
+      "provider": "rest_catalog_1",
+      "group": "Esportes",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.53",
+      "logical_id": "channel:ibt",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.65",
+      "logical_id": "channel:melodietv",
+      "provider": "rest_catalog_1",
+      "group": "Internacional",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.83",
+      "logical_id": "channel:tvbc",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.86",
+      "logical_id": "channel:unitv",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.88",
+      "logical_id": "channel:rabelo",
+      "provider": "rest_catalog_1",
+      "group": "Religião",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.rede-ipptv",
+      "logical_id": "channel:ipptv",
+      "provider": "rest_catalog_1",
+      "group": "Religião",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.retro-cartoon",
+      "logical_id": "channel:retrocartoon",
+      "provider": "rest_catalog_1",
+      "group": "Infantil",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.tv-evangelizar",
+      "logical_id": "channel:tvevangelizar",
+      "provider": "rest_catalog_1",
+      "group": "Religião",
+      "reason": "unavailable",
+      "phase": "validation",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "JovemPanNews.br",
+      "logical_id": "channel:feed:public_catalog%3AJovemPanNews.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Notícias",
+      "reason": "media_unconfirmed",
+      "phase": "proof",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
     }
   ],
-  "decisions_truncated": 438,
+  "decisions_truncated": 354,
   "ingestion_counts": {
-    "unresolved": 5,
-    "missing_media_url": 10
+    "unresolved": 6,
+    "missing_media_url": 6
   },
-  "source_errors": {},
-  "selected_before_stream_filter": 600,
-  "selected_after_stream_filter": 378,
-  "stream_filtered_channels": 222,
-  "selection_filtered_channels": 87,
-  "deduplicated_channels": 49,
+  "source_errors": {
+    "curated_text": "Incomplete curated text discovery"
+  },
+  "selected_before_stream_filter": 525,
+  "selected_after_stream_filter": 353,
+  "stream_filtered_channels": 172,
+  "selection_filtered_channels": 66,
+  "deduplicated_channels": 37,
   "selected_by_source": {
-    "extra": 16,
-    "live_stream_catalog": 135,
-    "public_catalog": 178
+    "extra": 13,
+    "live_stream_catalog": 133,
+    "public_catalog": 170
   },
   "selected_by_provider": {
     "directory_catalog": 2,
-    "extra": 16,
-    "public_catalog": 178,
-    "rest_catalog_1": 133
+    "extra": 13,
+    "public_catalog": 170,
+    "rest_catalog_1": 131
   },
   "timings_seconds": {
     "fetch_extra": 0.001,
     "fetch_public_catalog": 0.005,
-    "fetch_live_stream_catalog": 0.004,
-    "load_epg_aliases": 0.074,
-    "enrich_epg_metadata": 0.061,
-    "refresh_stream_status": 1.75,
-    "filter_media_proof": 0.377,
-    "select_channels": 0.043,
-    "project_guide": 0.361,
+    "fetch_live_stream_catalog": 0.005,
+    "load_epg_aliases": 0.098,
+    "enrich_epg_metadata": 0.058,
+    "refresh_stream_status": 0.321,
+    "filter_media_proof": 0.069,
+    "select_channels": 0.044,
+    "project_guide": 0.47,
     "render_m3u": 0.004,
-    "generate_companion": 0.048,
-    "total": 3.286
+    "generate_companion": 0.077,
+    "total": 1.255
   },
-  "epg_aliases_count": 9018,
+  "epg_aliases_count": 10553,
   "media_proof_required": true
 }

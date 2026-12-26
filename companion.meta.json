@@ -3,31 +3,37 @@
   "schema_version": 2,
   "guide_url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/main/guide.xml",
   "selection": "main_minus_base_reference",
-  "generated_at": "2026-11-26T20:52:09.296534+00:00",
-  "selected_channels": 244,
+  "generated_at": "2026-12-26T16:22:06.275201+00:00",
+  "selected_channels": 247,
   "required_epg_ids": [
     "FoxKids.br"
   ],
   "epg_coverage": {
-    "608049aefa2b8ae93c2c3a63-66843672a017b7e51aeb28d5": {
-      "programmes": 29,
+    "608049aefa2b8ae93c2c3a63-668431d0702b9db9f817725e": {
+      "programmes": 22,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T01:30:00+00:00"
+      "horizon_at": "2026-12-28T01:30:00+00:00"
+    },
+    "608049aefa2b8ae93c2c3a63-66843672a017b7e51aeb28d5": {
+      "programmes": 12,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-27T18:00:00+00:00"
     },
     "608049aefa2b8ae93c2c3a63-66843849a017b7e51aeb28d7": {
-      "programmes": 30,
+      "programmes": 12,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T00:30:00+00:00"
+      "horizon_at": "2026-12-27T18:00:00+00:00"
     },
-    "AGROMAIS.br": {
-      "programmes": 31,
+    "6a1610bebdf296985fd95603-644875d7af92c31f4a190bc2": {
+      "programmes": 19,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-28T04:00:00+00:00"
+      "horizon_at": "2026-12-28T00:00:58+00:00"
     },
-    "AmazonSat.br": {
+    "AgroCanal.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -39,19 +45,13 @@
       "future": false,
       "horizon_at": null
     },
+    "BMCNews.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "BemMaisTV.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "BoasNovas.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "BoxKidsTV.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -63,25 +63,19 @@
       "future": false,
       "horizon_at": null
     },
-    "Canal25Jundiai.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "Canal38.br": {
       "programmes": 0,
       "current": false,
       "future": false,
       "horizon_at": null
     },
-    "CanalFDR.br": {
+    "CanalMetropolitanodeNoticias.br": {
       "programmes": 0,
       "current": false,
       "future": false,
       "horizon_at": null
     },
-    "CanalMetropolitanodeNoticias.br": {
+    "CanalSete.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -184,16 +178,16 @@
       "horizon_at": null
     },
     "FoxKids.br": {
-      "programmes": 95,
+      "programmes": 96,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T19:30:00+00:00"
+      "horizon_at": "2026-12-29T15:00:00+00:00"
     },
-    "Futura.br": {
-      "programmes": 190,
-      "current": true,
-      "future": true,
-      "horizon_at": "2026-11-29T20:00:00+00:00"
+    "GospelCartoon.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
     },
     "GospelMovieTV.br": {
       "programmes": 0,
@@ -208,6 +202,12 @@
       "horizon_at": null
     },
     "J3NEWSTV.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "KpopTVPlay.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -369,6 +369,12 @@
       "future": false,
       "horizon_at": null
     },
+    "Local.feed.public_catalog%3AMyTimeMovieNetwork.br%3ASD.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "Local.feed.public_catalog%3ATVLifeAmerica.br%3AHD.br": {
       "programmes": 0,
       "current": false,
@@ -382,12 +388,18 @@
       "horizon_at": null
     },
     "Local.gazeta.br": {
-      "programmes": 42,
+      "programmes": 37,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T23:00:00+00:00"
+      "horizon_at": "2026-12-29T16:00:00+00:00"
     },
     "Local.gazetabrasil.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "Local.geekdot.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -543,6 +555,12 @@
       "future": false,
       "horizon_at": null
     },
+    "Local.nickonline.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "Local.nickwebtv.br": {
       "programmes": 0,
       "current": false,
@@ -567,12 +585,6 @@
       "future": false,
       "horizon_at": null
     },
-    "Local.otakusign.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "Local.rbtimovies.br": {
       "programmes": 0,
       "current": false,
@@ -586,12 +598,6 @@
       "horizon_at": null
     },
     "Local.redemaischeti.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "Local.redemaranhao.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -675,12 +681,6 @@
       "future": false,
       "horizon_at": null
     },
-    "Local.seriesclassic.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "Local.tubacasttv.br": {
       "programmes": 0,
       "current": false,
@@ -717,12 +717,6 @@
       "future": false,
       "horizon_at": null
     },
-    "Local.tvbc.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "Local.tvbrasilangola.br": {
       "programmes": 0,
       "current": false,
@@ -742,12 +736,6 @@
       "horizon_at": null
     },
     "Local.tvchannelnetwork.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "Local.tvcidade.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -850,6 +838,12 @@
       "horizon_at": null
     },
     "Local.tvmana2.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "Local.tvmanaargentina.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -987,19 +981,37 @@
       "future": false,
       "horizon_at": null
     },
-    "MusicBoxBrazil.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "NTV.br": {
       "programmes": 0,
       "current": false,
       "future": false,
       "horizon_at": null
     },
+    "NickOnline.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "NickOnlineBobEsponja.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "Nickelodeon.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "NovaEraTV.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "NovaTVI.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1047,12 +1059,6 @@
       "future": false,
       "horizon_at": null
     },
-    "RBATV.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "RITtv.br": {
       "programmes": 0,
       "current": false,
@@ -1060,10 +1066,10 @@
       "horizon_at": null
     },
     "RecordTV.br": {
-      "programmes": 61,
+      "programmes": 53,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T21:30:00+00:00"
+      "horizon_at": "2026-12-29T15:30:00+00:00"
     },
     "RecordTVInteriorSP.br": {
       "programmes": 0,
@@ -1072,12 +1078,6 @@
       "horizon_at": null
     },
     "RedeCNTRiodeJaneiro.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "RedeFamilia.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1095,31 +1095,19 @@
       "future": false,
       "horizon_at": null
     },
-    "RedeMinas.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "RedeNGT.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "RedeSPTV.br": {
       "programmes": 0,
       "current": false,
       "future": false,
       "horizon_at": null
     },
-    "RedeSeculo21.br": {
+    "RedeTVMais.br": {
       "programmes": 0,
       "current": false,
       "future": false,
       "horizon_at": null
     },
-    "RedeTVMais.br": {
+    "RedeTVParana.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1137,18 +1125,6 @@
       "future": false,
       "horizon_at": null
     },
-    "SESCTV.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "SICTV.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "SOUTV.br": {
       "programmes": 0,
       "current": false,
@@ -1161,6 +1137,12 @@
       "future": false,
       "horizon_at": null
     },
+    "SeriesClassic.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "TCM10HD.br": {
       "programmes": 0,
       "current": false,
@@ -1168,16 +1150,10 @@
       "horizon_at": null
     },
     "TVACritica.br": {
-      "programmes": 48,
+      "programmes": 42,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T22:00:00+00:00"
-    },
-    "TVAldeia.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
+      "horizon_at": "2026-12-29T14:45:00+00:00"
     },
     "TVAliancaCatarinense.br": {
       "programmes": 0,
@@ -1197,25 +1173,7 @@
       "future": false,
       "horizon_at": null
     },
-    "TVBahia.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVBrasilOeste.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "TVBrusque.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVCAJUIWEB.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1227,19 +1185,13 @@
       "future": false,
       "horizon_at": null
     },
+    "TVCaravelas.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "TVCidadeVerdeCuiaba.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVClube.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVComunitaria.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1275,7 +1227,7 @@
       "future": false,
       "horizon_at": null
     },
-    "TVGuara.br": {
+    "TVGloboSaoPaulo.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1288,12 +1240,6 @@
       "horizon_at": null
     },
     "TVLatinaSat.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVLitoralRN.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1317,6 +1263,12 @@
       "future": false,
       "horizon_at": null
     },
+    "TVMegaBrejo.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "TVMetropole.br": {
       "programmes": 0,
       "current": false,
@@ -1330,18 +1282,6 @@
       "horizon_at": null
     },
     "TVPadreCicero.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVPantanalMS.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVParanaTurismo.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1377,29 +1317,11 @@
       "future": false,
       "horizon_at": null
     },
-    "TVSimCachoeiro.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVSimSaoMateus.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "TVSonata.br": {
-      "programmes": 11,
+      "programmes": 9,
       "current": true,
       "future": true,
-      "horizon_at": "2026-11-29T01:30:00+00:00"
-    },
-    "TVSulBahia.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
+      "horizon_at": "2026-12-28T02:00:00+00:00"
     },
     "TVTerceiroAnjo.br": {
       "programmes": 0,
@@ -1449,11 +1371,11 @@
       "future": false,
       "horizon_at": null
     },
-    "TravelBoxBrazil.br": {
-      "programmes": 218,
-      "current": true,
-      "future": true,
-      "horizon_at": "2026-11-29T22:00:00+00:00"
+    "TooncastBrasil.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
     },
     "UMATV.br": {
       "programmes": 0,
@@ -1472,22 +1394,113 @@
       "current": false,
       "future": false,
       "horizon_at": null
+    },
+    "agromais.br": {
+      "programmes": 78,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T15:00:00+00:00"
+    },
+    "amazonsat.br": {
+      "programmes": 129,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T14:50:00+00:00"
+    },
+    "canalfdr.br": {
+      "programmes": 173,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T15:00:00+00:00"
+    },
+    "canaluol.br": {
+      "programmes": 42,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-28T01:00:00+00:00"
+    },
+    "rbatv.br": {
+      "programmes": 72,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T15:20:00+00:00"
+    },
+    "recordtvsãopaulo.br": {
+      "programmes": 61,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T18:30:00+00:00"
+    },
+    "redengt.br": {
+      "programmes": 67,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T15:00:00+00:00"
+    },
+    "redeséculo21.br": {
+      "programmes": 59,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-28T00:00:00+00:00"
+    },
+    "sesctv.br": {
+      "programmes": 103,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T16:00:00+00:00"
+    },
+    "sictv.br": {
+      "programmes": 52,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T16:15:00+00:00"
+    },
+    "tvaldeia.br": {
+      "programmes": 148,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T14:43:00+00:00"
+    },
+    "tvcidade.br": {
+      "programmes": 52,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T16:45:00+00:00"
+    },
+    "tvclube.br": {
+      "programmes": 46,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T17:40:00+00:00"
+    },
+    "tvcomunitária.br": {
+      "programmes": 19,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T17:00:00+00:00"
+    },
+    "tvguará.br": {
+      "programmes": 50,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-29T16:45:00+00:00"
+    },
+    "tvparanáturismo.br": {
+      "programmes": 36,
+      "current": true,
+      "future": true,
+      "horizon_at": "2026-12-28T00:00:00+00:00"
     }
   },
-  "reference_generated_at": "2026-11-26T17:00:21.993550+00:00",
+  "reference_generated_at": "2026-12-26T13:30:19.650291+00:00",
   "reference_retained": false,
-  "base_reference_channels": 354,
+  "base_reference_channels": 392,
   "directory_catalog_reference_channels": 0,
   "excluded_by_reason": {
-    "already_in_base_reference": 80,
-    "main_only": 5
+    "already_in_base_reference": 68,
+    "main_only": 1
   },
   "excluded_channels": [
-    {
-      "id": "rest_catalog_1.13",
-      "name": "RunTime",
-      "reason": "already_in_base_reference"
-    },
     {
       "id": "RunTimeAction.br",
       "name": "RunTime Ação",
@@ -1497,31 +1510,6 @@
       "id": "extra.hallo.anime",
       "name": "Hallo Anime",
       "reason": "main_only"
-    },
-    {
-      "id": "extra.hallo.classic",
-      "name": "Hallo Classic",
-      "reason": "main_only"
-    },
-    {
-      "id": "extra.hallo.doc",
-      "name": "Hallo Doc",
-      "reason": "main_only"
-    },
-    {
-      "id": "extra.hallo.movies",
-      "name": "Hallo Movies",
-      "reason": "main_only"
-    },
-    {
-      "id": "extra.hallo.series",
-      "name": "Hallo Series",
-      "reason": "main_only"
-    },
-    {
-      "id": "AgroCanal.br",
-      "name": "AgroCanal",
-      "reason": "already_in_base_reference"
     },
     {
       "id": "Arte1.br",
@@ -1579,11 +1567,6 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "CanalUOL.br",
-      "name": "Canal UOL",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "CNNBrasil.br",
       "name": "CNN Brasil",
       "reason": "already_in_base_reference"
@@ -1591,26 +1574,6 @@
     {
       "id": "COMBrasil.br",
       "name": "COM Brasil",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "DumDum.br",
-      "name": "DumDum",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "ESPN.br",
-      "name": "ESPN",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "ESPN3.br",
-      "name": "ESPN 3",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "ESPN4.br",
-      "name": "ESPN 4",
       "reason": "already_in_base_reference"
     },
     {
@@ -1629,11 +1592,6 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "GospelCartoon.br",
-      "name": "Gospel Cartoon",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "History.br",
       "name": "History",
       "reason": "already_in_base_reference"
@@ -1641,21 +1599,6 @@
     {
       "id": "JovemPanNews.br",
       "name": "Jovem Pan News",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "MyTimeMovieNetwork.br",
-      "name": "MyTime Movie Network",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "Nickelodeon.br",
-      "name": "Nickelodeon",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "NickOnline.br",
-      "name": "NickOnline HD",
       "reason": "already_in_base_reference"
     },
     {
@@ -1679,18 +1622,23 @@
       "reason": "already_in_base_reference"
     },
     {
+      "id": "RedeFamilia.br",
+      "name": "Rede Familia",
+      "reason": "already_in_base_reference"
+    },
+    {
       "id": "RedeGospel.br",
       "name": "Rede Gospel",
       "reason": "already_in_base_reference"
     },
     {
-      "id": "RedeTV.br",
-      "name": "Rede TV! SD",
+      "id": "RedeMinas.br",
+      "name": "Rede Minas",
       "reason": "already_in_base_reference"
     },
     {
-      "id": "RedeTVParana.br",
-      "name": "RedeTV! Parana",
+      "id": "RedeTV.br",
+      "name": "Rede TV! SD",
       "reason": "already_in_base_reference"
     },
     {
@@ -1819,6 +1767,21 @@
       "reason": "already_in_base_reference"
     },
     {
+      "id": "Xsports.br",
+      "name": "Xsports",
+      "reason": "already_in_base_reference"
+    },
+    {
+      "id": "directory_catalog.canal-gov",
+      "name": "Canal Gov",
+      "reason": "already_in_base_reference"
+    },
+    {
+      "id": "directory_catalog.tv-cultura",
+      "name": "TV Cultura",
+      "reason": "already_in_base_reference"
+    },
+    {
       "id": "rest_catalog_1.106",
       "name": "TV Brasil",
       "reason": "already_in_base_reference"
@@ -1829,18 +1792,8 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "rest_catalog_1.117",
-      "name": "Nickonline",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "rest_catalog_1.125",
       "name": "CazéTV",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "rest_catalog_1.19",
-      "name": "GeekDot",
       "reason": "already_in_base_reference"
     },
     {
@@ -1864,18 +1817,8 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "televisao.tv-cultura",
-      "name": "TV Cultura",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "rest_catalog_1.41",
       "name": "Band",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "rest_catalog_1.62",
-      "name": "MyTime Movie Network",
       "reason": "already_in_base_reference"
     },
     {
@@ -1902,11 +1845,6 @@
       "id": "rest_catalog_1.tv-aparecida",
       "name": "TV Aparecida",
       "reason": "already_in_base_reference"
-    },
-    {
-      "id": "televisao.canal-gov",
-      "name": "Canal Gov",
-      "reason": "already_in_base_reference"
     }
   ],
   "channels": [
@@ -1915,6 +1853,14 @@
       "name": "Loading",
       "tvg_id": "Local.loading.br",
       "provider_id": "extra",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "NickOnlineBobEsponja.br",
+      "name": "NickOnline Bob Esponja",
+      "tvg_id": "NickOnlineBobEsponja.br",
+      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -1967,25 +1913,17 @@
       "epg_future": false
     },
     {
-      "id": "Futura.br",
-      "name": "Futura",
-      "tvg_id": "Futura.br",
-      "provider_id": "public_catalog",
-      "epg_current": true,
-      "epg_future": true
-    },
-    {
-      "id": "ISTV.br",
-      "name": "ISTV",
-      "tvg_id": "Local.feed.public_catalog%3AISTV.br%3ASD.br",
+      "id": "AgroCanal.br",
+      "name": "AgroCanal",
+      "tvg_id": "AgroCanal.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
     {
-      "id": "RedeMinas.br",
-      "name": "Rede Minas",
-      "tvg_id": "RedeMinas.br",
+      "id": "ISTV.br",
+      "name": "ISTV",
+      "tvg_id": "Local.feed.public_catalog%3AISTV.br%3ASD.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -2033,10 +1971,10 @@
     {
       "id": "RedeNGT.br",
       "name": "Rede NGT",
-      "tvg_id": "RedeNGT.br",
+      "tvg_id": "redengt.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "TVCuruca.br",
@@ -2050,6 +1988,14 @@
       "id": "TVGRANDENATALHDTVBRASIL.br",
       "name": "TV GRANDE NATAL HDTV BRASIL",
       "tvg_id": "TVGRANDENATALHDTVBRASIL.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "TVMegaBrejo.br",
+      "name": "TV Mega Brejo HD",
+      "tvg_id": "TVMegaBrejo.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -2167,6 +2113,14 @@
       "epg_future": false
     },
     {
+      "id": "MyTimeMovieNetwork.br",
+      "name": "MyTime Movie Network",
+      "tvg_id": "Local.feed.public_catalog%3AMyTimeMovieNetwork.br%3ASD.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "MyTimemovienetworkBrazil.br",
       "name": "MyTime Movie Network Brazil",
       "tvg_id": "Local.mytimemovienetworkbrazil.br",
@@ -2189,6 +2143,14 @@
       "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
+    },
+    {
+      "id": "rest_catalog_1.13",
+      "name": "RunTime",
+      "tvg_id": "608049aefa2b8ae93c2c3a63-668431d0702b9db9f817725e",
+      "provider_id": "rest_catalog_1",
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "RunTimeComedia.br",
@@ -2219,14 +2181,6 @@
       "name": "TVNA filmes",
       "tvg_id": "Local.tvnafilmes.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "BoxKidsTV.br",
-      "name": "Box Kids TV",
-      "tvg_id": "BoxKidsTV.br",
-      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -2271,6 +2225,30 @@
       "epg_future": false
     },
     {
+      "id": "Nickelodeon.br",
+      "name": "Nickelodeon",
+      "tvg_id": "Nickelodeon.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "rest_catalog_1.117",
+      "name": "Nickonline",
+      "tvg_id": "Local.nickonline.br",
+      "provider_id": "rest_catalog_1",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "NickOnline.br",
+      "name": "NickOnline HD",
+      "tvg_id": "NickOnline.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "Jetsons.br",
       "name": "Os Jetsons",
       "tvg_id": "Local.osjetsons.br",
@@ -2279,10 +2257,10 @@
       "epg_future": false
     },
     {
-      "id": "rest_catalog_1.161",
-      "name": "Otaku Sign",
-      "tvg_id": "Local.otakusign.br",
-      "provider_id": "rest_catalog_1",
+      "id": "TooncastBrasil.br",
+      "name": "Tooncast Brasil",
+      "tvg_id": "TooncastBrasil.br",
+      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -2359,6 +2337,14 @@
       "epg_future": false
     },
     {
+      "id": "rest_catalog_1.62",
+      "name": "MyTime Movie Network",
+      "tvg_id": "6a1610bebdf296985fd95603-644875d7af92c31f4a190bc2",
+      "provider_id": "rest_catalog_1",
+      "epg_current": true,
+      "epg_future": true
+    },
+    {
       "id": "rest_catalog_1.64",
       "name": "On FM",
       "tvg_id": "Local.onfm.br",
@@ -2378,6 +2364,14 @@
       "id": "rest_catalog_1.77",
       "name": "TV Maná 2",
       "tvg_id": "Local.tvmana2.br",
+      "provider_id": "rest_catalog_1",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "rest_catalog_1.78",
+      "name": "TV Maná Argentina",
+      "tvg_id": "Local.tvmanaargentina.br",
       "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
@@ -2439,17 +2433,17 @@
       "epg_future": false
     },
     {
-      "id": "LamoreRockShowWebTV.br",
-      "name": "Lamore Rock Show WebTV",
-      "tvg_id": "LamoreRockShowWebTV.br",
+      "id": "KpopTVPlay.br",
+      "name": "KpopTV Play",
+      "tvg_id": "KpopTVPlay.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
     {
-      "id": "MusicBoxBrazil.br",
-      "name": "Music Box Brazil",
-      "tvg_id": "MusicBoxBrazil.br",
+      "id": "LamoreRockShowWebTV.br",
+      "name": "Lamore Rock Show WebTV",
+      "tvg_id": "LamoreRockShowWebTV.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -2473,7 +2467,7 @@
     {
       "id": "AgroMais.br",
       "name": "AgroMais",
-      "tvg_id": "AGROMAIS.br",
+      "tvg_id": "agromais.br",
       "provider_id": "public_catalog",
       "epg_current": true,
       "epg_future": true
@@ -2482,6 +2476,14 @@
       "id": "AratuOn.br",
       "name": "Aratu On",
       "tvg_id": "AratuOn.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "BMCNews.br",
+      "name": "BM&C News",
+      "tvg_id": "BMCNews.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -2559,22 +2561,6 @@
       "epg_future": false
     },
     {
-      "id": "TVSimCachoeiro.br",
-      "name": "TV Sim Cachoeiro",
-      "tvg_id": "TVSimCachoeiro.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "TVSimSaoMateus.br",
-      "name": "TV Sim Sao Mateus",
-      "tvg_id": "TVSimSaoMateus.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "rest_catalog_1.45",
       "name": "Veja +",
       "tvg_id": "Local.veja.br",
@@ -2623,6 +2609,14 @@
       "epg_future": false
     },
     {
+      "id": "GospelCartoon.br",
+      "name": "Gospel Cartoon",
+      "tvg_id": "GospelCartoon.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "GospelMovieTV.br",
       "name": "Gospel Movie TV",
       "tvg_id": "GospelMovieTV.br",
@@ -2665,10 +2659,10 @@
     {
       "id": "RedeSeculo21.br",
       "name": "Rede Seculo 21",
-      "tvg_id": "RedeSeculo21.br",
+      "tvg_id": "redeséculo21.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.29",
@@ -2825,10 +2819,10 @@
     {
       "id": "AmazonSat.br",
       "name": "Amazon Sat",
-      "tvg_id": "AmazonSat.br",
+      "tvg_id": "amazonsat.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "ArarunaTV.br",
@@ -2855,14 +2849,6 @@
       "epg_future": false
     },
     {
-      "id": "BoasNovas.br",
-      "name": "Boas Novas",
-      "tvg_id": "BoasNovas.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "rest_catalog_1.24",
       "name": "BRKS TV",
       "tvg_id": "Local.brkstv.br",
@@ -2875,14 +2861,6 @@
       "name": "BS TV Online",
       "tvg_id": "Local.bstvonline.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "Canal25Jundiai.br",
-      "name": "Canal 25 Jundiai",
-      "tvg_id": "Canal25Jundiai.br",
-      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -2905,7 +2883,15 @@
     {
       "id": "CanalFDR.br",
       "name": "Canal FDR",
-      "tvg_id": "CanalFDR.br",
+      "tvg_id": "canalfdr.br",
+      "provider_id": "public_catalog",
+      "epg_current": true,
+      "epg_future": true
+    },
+    {
+      "id": "CanalSete.br",
+      "name": "Canal Sete",
+      "tvg_id": "CanalSete.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -2913,10 +2899,18 @@
     {
       "id": "rest_catalog_1.series-classicas",
       "name": "Canal Séries Classic",
-      "tvg_id": "Local.seriesclassic.br",
+      "tvg_id": "SeriesClassic.br",
       "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
+    },
+    {
+      "id": "CanalUOL.br",
+      "name": "Canal UOL",
+      "tvg_id": "canaluol.br",
+      "provider_id": "public_catalog",
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.caravana-play",
@@ -3047,6 +3041,14 @@
       "epg_future": false
     },
     {
+      "id": "rest_catalog_1.19",
+      "name": "GeekDot",
+      "tvg_id": "Local.geekdot.br",
+      "provider_id": "rest_catalog_1",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "rest_catalog_1.102",
       "name": "Gramado TV",
       "tvg_id": "Local.gramadotv.br",
@@ -3143,6 +3145,14 @@
       "epg_future": false
     },
     {
+      "id": "NovaTVI.br",
+      "name": "Nova TVI Petrópolis",
+      "tvg_id": "NovaTVI.br",
+      "provider_id": "extra",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "NTV.br",
       "name": "NTV",
       "tvg_id": "NTV.br",
@@ -3177,10 +3187,10 @@
     {
       "id": "RBATV.br",
       "name": "RBATV",
-      "tvg_id": "RBATV.br",
+      "tvg_id": "rbatv.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.135",
@@ -3199,6 +3209,14 @@
       "epg_future": false
     },
     {
+      "id": "RecordTVSaoPaulo.br",
+      "name": "RecordTV Sao Paulo",
+      "tvg_id": "recordtvsãopaulo.br",
+      "provider_id": "public_catalog",
+      "epg_current": true,
+      "epg_future": true
+    },
+    {
       "id": "RedeCNTRiodeJaneiro.br",
       "name": "Rede CNT Rio de Janeiro",
       "tvg_id": "RedeCNTRiodeJaneiro.br",
@@ -3207,25 +3225,9 @@
       "epg_future": false
     },
     {
-      "id": "RedeFamilia.br",
-      "name": "Rede Familia",
-      "tvg_id": "RedeFamilia.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "rest_catalog_1.121",
       "name": "Rede Maischeti",
       "tvg_id": "Local.redemaischeti.br",
-      "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "rest_catalog_1.132",
-      "name": "Rede Maranhão",
-      "tvg_id": "Local.redemaranhao.br",
       "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
@@ -3259,6 +3261,14 @@
       "name": "Rede Vivax TV",
       "tvg_id": "Local.redevivaxtv.br",
       "provider_id": "rest_catalog_1",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "RedeTVParana.br",
+      "name": "RedeTV! Parana",
+      "tvg_id": "RedeTVParana.br",
+      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -3305,18 +3315,18 @@
     {
       "id": "SESCTV.br",
       "name": "SESC TV",
-      "tvg_id": "SESCTV.br",
+      "tvg_id": "sesctv.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "SICTV.br",
       "name": "SIC TV",
-      "tvg_id": "SICTV.br",
+      "tvg_id": "sictv.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "SOUTV.br",
@@ -3353,10 +3363,10 @@
     {
       "id": "TVAldeia.br",
       "name": "TV Aldeia",
-      "tvg_id": "TVAldeia.br",
+      "tvg_id": "tvaldeia.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "TVAliancaCatarinense.br",
@@ -3391,26 +3401,10 @@
       "epg_future": false
     },
     {
-      "id": "TVBahia.br",
-      "name": "TV Bahia",
-      "tvg_id": "TVBahia.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "rest_catalog_1.126",
       "name": "TV Brasil Angola",
       "tvg_id": "Local.tvbrasilangola.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "TVBrasilOeste.br",
-      "name": "TV Brasil Oeste",
-      "tvg_id": "TVBrasilOeste.br",
-      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -3431,9 +3425,9 @@
       "epg_future": false
     },
     {
-      "id": "TVCAJUIWEB.br",
-      "name": "TV CAJUI WEB",
-      "tvg_id": "TVCAJUIWEB.br",
+      "id": "TVCaravelas.br",
+      "name": "TV Caravelas",
+      "tvg_id": "TVCaravelas.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
@@ -3457,10 +3451,10 @@
     {
       "id": "rest_catalog_1.110",
       "name": "TV Cidade",
-      "tvg_id": "Local.tvcidade.br",
+      "tvg_id": "tvcidade.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "TVCidadeVerdeCuiaba.br",
@@ -3481,10 +3475,10 @@
     {
       "id": "TVClube.br",
       "name": "TV Clube",
-      "tvg_id": "TVClube.br",
+      "tvg_id": "tvclube.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.128",
@@ -3497,10 +3491,10 @@
     {
       "id": "TVComunitaria.br",
       "name": "TV Comunitaria",
-      "tvg_id": "TVComunitaria.br",
+      "tvg_id": "tvcomunitária.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.134",
@@ -3559,12 +3553,20 @@
       "epg_future": false
     },
     {
-      "id": "TVGuara.br",
-      "name": "TV Guara",
-      "tvg_id": "TVGuara.br",
+      "id": "TVGloboSaoPaulo.br",
+      "name": "TV Globo Sao Paulo",
+      "tvg_id": "TVGloboSaoPaulo.br",
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
+    },
+    {
+      "id": "TVGuara.br",
+      "name": "TV Guara",
+      "tvg_id": "tvguará.br",
+      "provider_id": "public_catalog",
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "TVGuarapari.br",
@@ -3595,14 +3597,6 @@
       "name": "Tv Litoral Leste",
       "tvg_id": "Local.tvlitoralleste.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "TVLitoralRN.br",
-      "name": "TV Litoral RN",
-      "tvg_id": "TVLitoralRN.br",
-      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -3671,14 +3665,6 @@
       "epg_future": false
     },
     {
-      "id": "TVPantanalMS.br",
-      "name": "TV Pantanal MS",
-      "tvg_id": "TVPantanalMS.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "TVPassoFundo.br",
       "name": "TV Passo Fundo",
       "tvg_id": "TVPassoFundo.br",
@@ -3719,14 +3705,6 @@
       "epg_future": true
     },
     {
-      "id": "TVSulBahia.br",
-      "name": "TV Sul Bahia",
-      "tvg_id": "TVSulBahia.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
       "id": "rest_catalog_1.54",
       "name": "TV São Gabriel",
       "tvg_id": "Local.tvsaogabriel.br",
@@ -3762,14 +3740,6 @@
       "id": "rest_catalog_1.44",
       "name": "TV+ News",
       "tvg_id": "Local.tvnews.br",
-      "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "rest_catalog_1.83",
-      "name": "TVBC",
-      "tvg_id": "Local.tvbc.br",
       "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
@@ -3847,20 +3817,12 @@
       "epg_future": false
     },
     {
-      "id": "TravelBoxBrazil.br",
-      "name": "Travel Box Brazil",
-      "tvg_id": "TravelBoxBrazil.br",
+      "id": "TVParanaTurismo.br",
+      "name": "TV Parana Turismo",
+      "tvg_id": "tvparanáturismo.br",
       "provider_id": "public_catalog",
       "epg_current": true,
       "epg_future": true
-    },
-    {
-      "id": "TVParanaTurismo.br",
-      "name": "TV Parana Turismo",
-      "tvg_id": "TVParanaTurismo.br",
-      "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
     }
   ],
   "limitations": [
