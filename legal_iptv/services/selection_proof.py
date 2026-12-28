@@ -220,8 +220,19 @@ def main() -> None:
             companion=args.companion,
             min_ttl_seconds=args.min_ttl,
         )
-    except (OSError, ValueError, TypeError, KeyError, AttributeError):
-        parser.exit(1, "Selection proof verification failed\n")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        # Stable diagnostic suffixes only. Never echo file names, entries or
+        # arbitrary exception text to logs.
+        code = {
+            "Published entry lacks valid sampled media evidence": "media_evidence",
+            "Selected transport expires before the minimum validity window": "transport_ttl",
+            "Selection proof is expired or from the future": "proof_age",
+            "Duplicate selection binding": "duplicate_binding",
+            "Selection proof does not match the published entries": "entry_mismatch",
+            "Companion proof differs from the main selection": "companion_mismatch",
+        }.get(str(exc))
+        suffix = f" [{code}]" if code else ""
+        parser.exit(1, f"Selection proof verification failed{suffix}\n")
 
 
 if __name__ == "__main__":

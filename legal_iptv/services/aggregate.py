@@ -61,6 +61,7 @@ from legal_iptv.sources import extra_channels, live_stream_catalog, public_catal
 from legal_iptv.sources.curated_text import CuratedTextUnavailable
 
 logger = logging.getLogger(__name__)
+PROOF_REPLAY_SECONDS = 15
 PRIVATE_ERROR_PATTERN = re.compile(
     r"https?://|(?:token|cookie|authorization|bearer|signature)=?",
     re.IGNORECASE,
@@ -221,6 +222,7 @@ def _validate_phase(
                     retry_seconds=config.validation_retry_delay,
                 ),
                 force=config.force_validation,
+                replay_seconds=PROOF_REPLAY_SECONDS if config.selection_proof_output_path else 0,
             ),
         )
     else:
@@ -237,26 +239,34 @@ def _validate_phase(
 
 def _required_media_proof(config: AppConfig, channels: list[Channel]) -> list[Channel]:
     """Curated opaque public tokens always require recent exact sampled evidence."""
-    curated = [channel for channel in channels if channel.source_type == "curated_text"]
-    ordinary = [
-        channel for channel in channels if channel.source_type != "curated_text"
+    binding = config.selection_proof_output_path is not None
+    minimum = config.min_live_ttl if binding else 0
+    reserve = PROOF_REPLAY_SECONDS if binding else 0
+    maximum = config.validation_max_success_age
+    if binding:
+        maximum = min(maximum, 86400)
+    require_all = config.require_media_proof or binding
+    candidates = channels if require_all else [
+        channel for channel in channels if channel.source_type == "curated_text"
     ]
-    if curated:
-        curated = filter_media_confirmed_channels(
-            curated,
-            status_file=config.stream_status_file,
-            max_age_seconds=min(
-                config.validation_max_success_age, config.stream_status_max_age
-            ),
-        )
-    if config.require_media_proof:
-        ordinary = filter_media_confirmed_channels(
-            ordinary,
-            status_file=config.stream_status_file,
-            max_age_seconds=config.validation_max_success_age,
-        )
-    retained = {id(channel) for channel in ordinary + curated}
-    return [channel for channel in channels if id(channel) in retained]
+    if not candidates:
+        return channels
+    confirmed = filter_media_confirmed_channels(
+        candidates,
+        status_file=config.stream_status_file,
+        max_age_seconds=maximum,
+        curated_max_age_seconds=config.stream_status_max_age,
+        min_ttl_seconds=minimum,
+        replay_seconds=reserve,
+    )
+    if require_all:
+        return confirmed
+    retained = {id(channel) for channel in confirmed}
+    return [
+        channel
+        for channel in channels
+        if channel.source_type != "curated_text" or id(channel) in retained
+    ]
 
 
 def _guide_phase(
@@ -325,6 +335,7 @@ def _guide_phase(
                 )
             selected = remapped
     # Collection can outlast a renewable URL: keep guide, metadata and lists aligned.
+    had_selection = bool(selected)
     previous = selected
     selected = [
         channel
@@ -336,16 +347,10 @@ def _guide_phase(
     ]
     ledger.removed(previous, selected, "renewable_ttl", "freshness")
     previous = selected
-    curated = [channel for channel in selected if channel.source_type == "curated_text"]
-    if curated:
-        proven = _required_media_proof(config, curated)
-        retained = {id(channel) for channel in proven}
-        selected = [
-            channel
-            for channel in selected
-            if channel.source_type != "curated_text" or id(channel) in retained
-        ]
-        ledger.removed(previous, selected, "media_unconfirmed", "freshness")
+    selected = _required_media_proof(config, selected)
+    ledger.removed(previous, selected, "media_unconfirmed", "freshness")
+    if had_selection and not selected and config.selection_proof_output_path is not None:
+        raise RuntimeError("No verified channels remain after guide collection")
     if config.ensure_guide_enabled or config.guide_output_path.is_file():
         _timed(
             timings,
@@ -577,6 +582,24 @@ def _run_aggregation(config: AppConfig) -> None:
                 ).channels,
             )
 
+        # A fresh CLI export with no positive samples may produce a header-only
+        # preview. Never replace an existing release with that result.
+        if not selected and config.selection_proof_output_path is not None:
+            if "curated_text" in source_errors:
+                raise CuratedTextUnavailable("No verified channels after partial discovery")
+            previous_outputs = (
+                config.output_path,
+                config.meta_output_path,
+                config.selection_proof_output_path,
+                config.companion_output_path,
+                config.companion_meta_output_path,
+            )
+            if (
+                config.ensure_guide_enabled
+                or config.validation_due_only
+                or any(path and path.exists() for path in previous_outputs)
+            ):
+                raise RuntimeError("No verified channels available for publication")
         guide = _guide_phase(config, client, selected, xmltv_aliases, timings, ledger)
         selected = guide.channels
         if not selected and "curated_text" in source_errors:

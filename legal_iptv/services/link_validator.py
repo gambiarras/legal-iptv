@@ -376,6 +376,9 @@ def filter_media_confirmed_channels(
     *,
     status_file: Path,
     max_age_seconds: int = 86400,
+    curated_max_age_seconds: int | None = None,
+    min_ttl_seconds: int = 0,
+    replay_seconds: int = 0,
 ) -> list[Channel]:
     """Publish only recent sampled media or one bounded inconclusive retry.
 
@@ -386,12 +389,24 @@ def filter_media_confirmed_channels(
     records = _read_status_records(status_file)
     now = _utc_now()
     confirmed: list[Channel] = []
+    # Leave time for the separate verifier. Never advance the observation clock
+    # (which would incorrectly admit samples dated in the future).
+    if replay_seconds < 0 or min_ttl_seconds < 0:
+        raise ValueError("Invalid media verification window")
     for channel in channels:
+        maximum = max_age_seconds
+        if channel.source_type == "curated_text" and curated_max_age_seconds is not None:
+            maximum = min(maximum, curated_max_age_seconds)
+        margin = min(replay_seconds, maximum // 10)
         context = context_for_channel(channel)
         if context.expired(now):
             continue
+        if context.expires_at is not None and (
+            context.expires_at - now
+        ).total_seconds() < min_ttl_seconds + margin:
+            continue
         record = matching_record(records.get(context.url), context)
-        if media_record_is_confirmed(record, now=now, max_age_seconds=max_age_seconds):
+        if media_record_is_confirmed(record, now=now, max_age_seconds=maximum - margin):
             confirmed.append(channel)
     logger.info(
         "Media proof filter finished total=%s confirmed=%s unconfirmed=%s",
@@ -475,6 +490,7 @@ def refresh_stream_status(
     extra_removed_file: Path | None = None,
     policy: ValidationPolicy | None = None,
     force: bool = False,
+    replay_seconds: int = 0,
 ) -> list[Channel]:
     failure_threshold = max(1, failure_threshold)
     policy = policy or ValidationPolicy(base_seconds=max_age_seconds)
@@ -516,6 +532,19 @@ def refresh_stream_status(
         and previous_by_context[cid].get("probe_version") == PROBE_VERSION
         and can_reuse(previous_by_context[cid], context, policy, now=freshness_now, force=force)
     }
+    # Only bring forward positive probes whose evidence would lapse during
+    # verification. Respect negative and inconclusive retry schedules.
+    if replay_seconds > 0:
+        for cid, record in list(fresh_records.items()):
+            if record.get("active") is not True:
+                continue
+            maximum = min(policy.max_success_seconds, 86400)
+            if any(c.source_type == "curated_text" for c in channels_by_context[cid]):
+                maximum = min(maximum, max_age_seconds)
+            margin = min(replay_seconds, maximum // 10)
+            checked = _media_success_at(record)
+            if checked and (freshness_now - checked).total_seconds() > maximum - margin:
+                del fresh_records[cid]
     pending = {
         cid: context
         for cid, context in contexts.items()
