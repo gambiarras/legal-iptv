@@ -3,7 +3,7 @@
   "schema_version": 2,
   "guide_url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/main/guide.xml",
   "selection": "main_minus_base_reference",
-  "generated_at": "2026-12-28T19:37:06.275104+00:00",
+  "generated_at": "2026-12-28T19:39:53.642469+00:00",
   "selected_channels": 250,
   "required_epg_ids": [
     "FoxKids.br"
@@ -1511,7 +1511,7 @@
     }
   },
   "reference_generated_at": "2026-12-27T15:05:13.700699+00:00",
-  "reference_retained": false,
+  "reference_retained": true,
   "base_reference_channels": 392,
   "directory_catalog_reference_channels": 0,
   "excluded_by_reason": {
@@ -1886,6 +1886,14 @@
       "provider_id": "extra",
       "epg_current": false,
       "epg_future": false
+    },
+    {
+      "id": "TVSonata.br",
+      "name": "TV Sonata",
+      "tvg_id": "TVSonata.br",
+      "provider_id": "extra",
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "ComedyCentralBrasil.br",
@@ -3726,14 +3734,6 @@
       "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
-    },
-    {
-      "id": "rest_catalog_1.tv-sonata",
-      "name": "TV Sonata",
-      "tvg_id": "TVSonata.br",
-      "provider_id": "rest_catalog_1",
-      "epg_current": true,
-      "epg_future": true
     },
     {
       "id": "rest_catalog_1.54",

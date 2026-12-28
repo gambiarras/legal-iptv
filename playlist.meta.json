@@ -1,17 +1,18 @@
 {
-  "generated_at": "2026-12-28T19:37:06.291520+00:00",
+  "generated_at": "2026-12-28T19:39:53.657735+00:00",
   "total_input_channels": 555,
   "selected_channels": 317,
   "extra_channels": 41,
   "public_catalog_channels": 332,
   "live_stream_catalog_channels": 182,
   "contract_version": 1,
-  "catalog_input_sha256": "7a47c9c56a648b134a96a3adb7b508599d453d784d441d188e9ec2d24665558a",
+  "catalog_input_sha256": "3ccc71f6948d7b24c976e2c252a120e656dc87b340d35d1f9e4d182c34db08c1",
   "decision_counts": {
     "transport_ineligible": 30,
+    "transport_policy": 1,
     "unavailable": 167,
     "media_unconfirmed": 4,
-    "deduplicated": 37,
+    "deduplicated": 36,
     "selected": 317
   },
   "selection_decisions": [
@@ -340,6 +341,17 @@
       "provider": "video_platform",
       "group": "Variedades",
       "reason": "transport_ineligible",
+      "phase": "eligibility",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "rest_catalog_1.tv-sonata",
+      "logical_id": "channel:tvsonata",
+      "provider": "rest_catalog_1",
+      "group": "Variedades",
+      "reason": "transport_policy",
       "phase": "eligibility",
       "category_origin": "",
       "category_reason": "",
@@ -2203,17 +2215,6 @@
       "category_origin": "",
       "category_reason": "",
       "category_rule": ""
-    },
-    {
-      "id": "TikTokRadioBrasil.br",
-      "logical_id": "channel:feed:public_catalog%3ATikTokRadioBrasil.br%3AHD",
-      "provider": "public_catalog",
-      "group": "Música",
-      "reason": "media_unconfirmed",
-      "phase": "proof",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
     }
   ],
   "decisions_truncated": 355,
@@ -2224,35 +2225,36 @@
   "source_errors": {
     "curated_text": "Incomplete curated text discovery"
   },
-  "selected_before_stream_filter": 525,
-  "selected_after_stream_filter": 354,
+  "selected_before_stream_filter": 524,
+  "selected_after_stream_filter": 353,
   "stream_filtered_channels": 171,
   "selection_filtered_channels": 67,
-  "deduplicated_channels": 37,
+  "deduplicated_channels": 36,
   "selected_by_source": {
-    "extra": 12,
-    "live_stream_catalog": 133,
+    "extra": 13,
+    "live_stream_catalog": 132,
     "public_catalog": 172
   },
   "selected_by_provider": {
     "directory_catalog": 2,
-    "extra": 12,
+    "extra": 13,
     "public_catalog": 172,
-    "rest_catalog_1": 131
+    "rest_catalog_1": 130
   },
   "timings_seconds": {
-    "fetch_extra": 0.001,
-    "fetch_public_catalog": 0.012,
+    "fetch_extra": 0.067,
+    "fetch_public_catalog": 0.005,
     "fetch_live_stream_catalog": 0.004,
-    "load_epg_aliases": 0.052,
-    "enrich_epg_metadata": 0.055,
-    "refresh_stream_status": 0.42,
-    "filter_media_proof": 0.044,
-    "select_channels": 0.042,
-    "project_guide": 0.221,
+    "load_epg_aliases": 0.071,
+    "enrich_epg_metadata": 0.054,
+    "refresh_stream_status": 0.371,
+    "filter_media_proof": 0.046,
+    "select_channels": 0.043,
+    "ensure_guide": 0.243,
+    "project_guide": 0.194,
     "render_m3u": 0.003,
-    "generate_companion": 0.039,
-    "total": 0.937
+    "generate_companion": 0.037,
+    "total": 4.764
   },
   "epg_aliases_count": 9767,
   "media_proof_required": true
