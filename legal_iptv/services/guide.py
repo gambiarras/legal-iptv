@@ -374,6 +374,24 @@ def _targeted_providers(
     return selected, broad
 
 
+def _merge_inventory(inventory: dict, provider_inventory: dict) -> None:
+    """Accept only records from providers that finished parsing successfully."""
+    for identifier, record in provider_inventory.items():
+        existing = inventory.get(identifier)
+        if existing is None:
+            if len(inventory) < 50_000:
+                inventory[identifier] = record
+            continue
+        existing["programme_count"] += record["programme_count"]
+        existing["current"] |= record["current"]
+        existing["future"] |= record["future"]
+        for name in record["names"]:
+            if len(existing["names"]) >= 8:
+                break
+            if name not in existing["names"]:
+                existing["names"].append(name)
+
+
 def _unresolved_ids(roots: list[ET.Element], base: ET.Element, requested: set[str],
                     *, now: datetime, days: int) -> set[str]:
     """Check actual schedules before consulting broad feeds for a targeted repair."""
@@ -586,10 +604,13 @@ def ensure_guide(
     inventory = {}
 
     def collect(provider: EpgProvider, ids: set[str] | None) -> None:
+        # A truncated XMLTV may fail after thousands of complete elements.
+        # Keep its provisional aliases out of other providers' records.
+        provider_inventory = {}
         try:
             root = (provider.fetch(client, cache_dir=cache_dir, channel_ids=ids,
                                    channel_names=selected_channel_names, now=now, days=days,
-                                   inventory=inventory)
+                                   inventory=provider_inventory)
                     if isinstance(provider, EpgProvider) else provider.fetch(client))
             diagnostic = {"id": provider.id, "status": "ok" if root.findall("programme") else "empty"}
             for attribute, key in (("data-granularity", "granularity"), ("data-origin", "origin"),
@@ -603,6 +624,7 @@ def ensure_guide(
                                    ("data-skipped-channels", "skipped_channels")):
                 if root.get(attribute):
                     diagnostic[key] = json.loads(root.get(attribute))
+            _merge_inventory(inventory, provider_inventory)
             roots.append(root)
             provider_diagnostics.append(diagnostic)
             _guide_progress(on_progress, "provider", diagnostic)
@@ -620,10 +642,6 @@ def ensure_guide(
         if fallback_ids:
             for provider in broad:
                 collect(provider, fallback_ids)
-    if inventory:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        write_json_atomic(cache_dir / "channel-inventory.json", {
-            "version": 1, "generated_at": now.isoformat(), "channels": list(inventory.values())})
     if fresh_base is not None:
         roots.append(fresh_base)
     try:
@@ -640,6 +658,10 @@ def ensure_guide(
         coverage = guide_coverage(candidate, selected if selected is not None else
                                   {item.get("id") for item in candidate.findall("channel")}, now=now, days=days)
         clipped = int(candidate.attrib.pop("data-clipped-programmes", "0"))
+        if inventory:
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            write_json_atomic(cache_dir / "channel-inventory.json", {
+                "version": 1, "generated_at": now.isoformat(), "channels": list(inventory.values())})
         _write_xml_atomic(output_path, candidate)
         cache_dir.mkdir(parents=True, exist_ok=True)
         write_json_atomic(selection_path, {"version": 2, "fingerprint": fingerprint})

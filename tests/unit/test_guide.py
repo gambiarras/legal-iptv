@@ -12,6 +12,7 @@ from legal_iptv.services.guide import (
     ensure_guide,
     merge_provider_guides,
     project_guide,
+    read_xmltv_source,
     validate_guide_root,
 )
 
@@ -42,6 +43,35 @@ def xmltv_root(channel_count: int = 1, programmes_per_channel: int = 2) -> ET.El
 
 
 class GuideTest(unittest.TestCase):
+    def test_partial_provider_inventory_cannot_create_aliases_or_inflate_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "guide.xml"
+            providers = [EpgProvider(name, f"https://example.test/{name}")
+                         for name in ("first", "broken", "second")]
+
+            def fetch(provider, client, **kwargs):
+                broken = provider.id == "broken"
+                root = xmltv_root(2 if broken else 1)
+                root.find("channel/display-name").text = provider.id
+                raw = ET.tostring(root)
+                source = path.with_suffix(".source")
+                source.write_bytes(raw[:-5] if broken else raw)
+                return read_xmltv_source(source, channel_ids=kwargs["channel_ids"],
+                                         inventory=kwargs["inventory"])
+
+            with patch.object(EpgProvider, "fetch", autospec=True, side_effect=fetch):
+                ensure_guide(
+                    Mock(), output_path=path, diagnostics_path=path.with_suffix(".json"),
+                    ttl_seconds=3600, lkg_seconds=7200, min_coverage_ratio=0.5,
+                    providers=providers, selected_channel_ids={"channel-0", "channel-1"},
+                )
+            inventory = json.loads((path.parent / ".epg-cache/channel-inventory.json").read_text())
+            self.assertEqual([row["id"] for row in inventory["channels"]], ["channel-0"])
+            row = inventory["channels"][0]
+            self.assertEqual(row["names"], ["first", "second"])
+            self.assertEqual(row["programme_count"], 4)
+            self.assertTrue(row["current"] and row["future"])
+
     def test_targeted_repair_uses_broad_sources_only_for_unresolved_ids(self):
         for failure in ("empty", "error", "partial", "gap"):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
@@ -176,22 +206,31 @@ class GuideTest(unittest.TestCase):
             previous = guide_path.read_bytes()
             old_timestamp = (datetime.now(timezone.utc) - timedelta(seconds=2)).timestamp()
             os.utime(guide_path, (old_timestamp, old_timestamp))
-            provider = Mock()
-            provider.id = "primary"
-            provider.fetch.return_value = xmltv_root(channel_count=1)
+            inventory = root / ".epg-cache/channel-inventory.json"
+            inventory.parent.mkdir()
+            inventory.write_text('{"version":1,"channels":[]}')
+            previous_inventory = inventory.read_bytes()
+            source = root / "smaller.xml"
+            ET.ElementTree(xmltv_root(channel_count=1)).write(source)
+            provider = EpgProvider("primary", "https://example.test/short")
 
-            result = ensure_guide(
-                Mock(),
-                output_path=guide_path,
-                diagnostics_path=diagnostics_path,
-                ttl_seconds=1,
-                lkg_seconds=172800,
-                min_coverage_ratio=0.75,
-                providers=[provider],
-            )
+            def fetch(client, **kwargs):
+                return read_xmltv_source(source, inventory=kwargs["inventory"])
+
+            with patch.object(EpgProvider, "fetch", side_effect=fetch):
+                result = ensure_guide(
+                    Mock(),
+                    output_path=guide_path,
+                    diagnostics_path=diagnostics_path,
+                    ttl_seconds=1,
+                    lkg_seconds=172800,
+                    min_coverage_ratio=0.75,
+                    providers=[provider],
+                )
 
             self.assertEqual(result.status, "retained")
             self.assertEqual(guide_path.read_bytes(), previous)
+            self.assertEqual(inventory.read_bytes(), previous_inventory)
             diagnostics = json.loads(diagnostics_path.read_text(encoding="utf-8"))
             self.assertEqual(diagnostics["status"], "retained")
             self.assertNotIn("url", str(diagnostics).casefold())
