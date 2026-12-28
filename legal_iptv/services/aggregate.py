@@ -55,6 +55,7 @@ from legal_iptv.services.profile_selector import (
 )
 from legal_iptv.services.publication import is_exportable
 from legal_iptv.services.selection_proof import write_selection_proof
+from legal_iptv.services.transport_policy import load_transport_pins, restrict_transports
 from legal_iptv.services.validation_schedule import ValidationPolicy
 from legal_iptv.services.video_platform_transport import is_public_video_platform_hls
 from legal_iptv.sources import extra_channels, live_stream_catalog, public_catalog
@@ -237,7 +238,9 @@ def _validate_phase(
         )
 
 
-def _required_media_proof(config: AppConfig, channels: list[Channel]) -> list[Channel]:
+def _required_media_proof(
+    config: AppConfig, channels: list[Channel], pins: dict[str, str] | None = None,
+) -> list[Channel]:
     """Curated opaque public tokens always require recent exact sampled evidence."""
     binding = config.selection_proof_output_path is not None
     minimum = config.min_live_ttl if binding else 0
@@ -246,9 +249,10 @@ def _required_media_proof(config: AppConfig, channels: list[Channel]) -> list[Ch
     if binding:
         maximum = min(maximum, 86400)
     require_all = config.require_media_proof or binding
-    candidates = channels if require_all else [
-        channel for channel in channels if channel.source_type == "curated_text"
-    ]
+    def required(channel: Channel) -> bool:
+        return channel.source_type == "curated_text" or bool(pins and channel.tvg_id in pins)
+
+    candidates = channels if require_all else [channel for channel in channels if required(channel)]
     if not candidates:
         return channels
     confirmed = filter_media_confirmed_channels(
@@ -265,7 +269,7 @@ def _required_media_proof(config: AppConfig, channels: list[Channel]) -> list[Ch
     return [
         channel
         for channel in channels
-        if channel.source_type != "curated_text" or id(channel) in retained
+        if not required(channel) or id(channel) in retained
     ]
 
 
@@ -276,6 +280,7 @@ def _guide_phase(
     xmltv_aliases: dict,
     timings: dict[str, float],
     ledger: DecisionLedger,
+    pins: dict[str, str],
 ) -> GuidePhaseResult:
     if config.ensure_guide_enabled:
         # Normalize the final winners before keying guide caches. Doing this
@@ -336,6 +341,8 @@ def _guide_phase(
             selected = remapped
     # Collection can outlast a renewable URL: keep guide, metadata and lists aligned.
     had_selection = bool(selected)
+    # The guide inventory can remap an identity after initial eligibility.
+    selected = restrict_transports(selected, pins, ledger)
     previous = selected
     selected = [
         channel
@@ -347,7 +354,7 @@ def _guide_phase(
     ]
     ledger.removed(previous, selected, "renewable_ttl", "freshness")
     previous = selected
-    selected = _required_media_proof(config, selected)
+    selected = _required_media_proof(config, selected, pins)
     ledger.removed(previous, selected, "media_unconfirmed", "freshness")
     if had_selection and not selected and config.selection_proof_output_path is not None:
         raise RuntimeError("No verified channels remain after guide collection")
@@ -474,6 +481,7 @@ def _run_aggregation(config: AppConfig) -> None:
     try:
         source_errors: dict[str, str] = {}
         playlist_configuration = load_playlist_configuration(config.profile_config_file)
+        pins = load_transport_pins()
         collection = _collect_phase(config, client, timings, source_errors)
         all_channels = collection.channels
         if not all_channels and "curated_text" in source_errors:
@@ -516,7 +524,7 @@ def _run_aggregation(config: AppConfig) -> None:
                 ledger,
             ),
         )
-        enriched_channels = eligibility.channels
+        enriched_channels = restrict_transports(eligibility.channels, pins, ledger)
         if config.profile == "base":
             selected = _timed(
                 timings,
@@ -549,7 +557,7 @@ def _run_aggregation(config: AppConfig) -> None:
             lambda values: _timed(
                 timings,
                 "filter_media_proof",
-                lambda: _required_media_proof(config, values),
+                lambda: _required_media_proof(config, values, pins),
             ),
             ledger,
         )
@@ -600,7 +608,7 @@ def _run_aggregation(config: AppConfig) -> None:
                 or any(path and path.exists() for path in previous_outputs)
             ):
                 raise RuntimeError("No verified channels available for publication")
-        guide = _guide_phase(config, client, selected, xmltv_aliases, timings, ledger)
+        guide = _guide_phase(config, client, selected, xmltv_aliases, timings, ledger, pins)
         selected = guide.channels
         if not selected and "curated_text" in source_errors:
             raise CuratedTextUnavailable("No verified channels after partial discovery")
