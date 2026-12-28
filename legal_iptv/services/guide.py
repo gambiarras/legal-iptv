@@ -6,11 +6,12 @@ import logging
 import os
 import re
 import xml.etree.ElementTree as ET
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
+from operator import itemgetter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -192,14 +193,16 @@ def read_xmltv_source(source_path: Path, *, channel_ids: Collection[str] | None 
                                         record["names"].append(text[:256])
                     elif element.tag == "programme":
                         identifier = element.get("channel", "")
-                        window = _programme_window(element, now, horizon)
+                        keep = wanted is None or identifier in wanted
+                        indexed = inventory is not None and identifier in inventory
+                        window = _programme_window(element, now, horizon) if keep or indexed else None
                         if window is not None:
-                            if inventory is not None and identifier in inventory:
+                            if indexed:
                                 record = inventory[identifier]
                                 record["programme_count"] += 1
                                 record["current"] |= window[0] <= now < window[1]
                                 record["future"] |= window[0] > now
-                            if wanted is None or identifier in wanted:
+                            if keep:
                                 programmes.append(_compact_programme(element))
                     element.clear()
                     parser_root.remove(element)
@@ -243,31 +246,26 @@ def merge_provider_guides(roots: list[ET.Element], *, now: datetime | None = Non
         for identifier, entries in grouped.items():
             occupied = selected[identifier]
             for start, stop, programme in sorted(entries, key=lambda item: item[0]):
-                pieces = [(start, stop)]
-                for known_start, known_stop, _ in occupied:
-                    if known_start >= stop:
-                        break
-                    if known_stop <= start:
-                        continue
-                    remaining = []
-                    for left, right in pieces:
-                        if known_stop <= left or known_start >= right:
-                            remaining.append((left, right))
-                        else:
-                            if left < known_start:
-                                remaining.append((left, known_start))
-                            if known_stop < right:
-                                remaining.append((known_stop, right))
-                    pieces = remaining
-                    if not pieces:
-                        break
+                # Disjoint intervals are sorted by both start and stop.
+                # Only scan overlaps and emit gaps once, from left to right.
+                first = bisect_right(occupied, start, key=itemgetter(1))
+                last = bisect_left(occupied, stop, lo=first, key=itemgetter(0))
+                cursor = start
+                pieces = []
+                for index in range(first, last):
+                    known_start, known_stop, _ = occupied[index]
+                    if cursor < known_start:
+                        pieces.append((cursor, known_start))
+                    cursor = known_stop
+                if cursor < stop:
+                    pieces.append((cursor, stop))
                 for left, right in pieces:
                     copied = _compact_programme(programme)
                     if (left, right) != (start, stop):
                         copied.set("start", left.strftime("%Y%m%d%H%M%S %z"))
                         copied.set("stop", right.strftime("%Y%m%d%H%M%S %z"))
                         clipped += 1
-                    position = bisect_left([item[0] for item in occupied], left)
+                    position = bisect_left(occupied, left, lo=first, key=itemgetter(0))
                     occupied.insert(position, (left, right, copied))
     merged = ET.Element("tv", {"generator-info-name": "local-xmltv-generator", "data-clipped-programmes": str(clipped)})
     for identifier, channel in channels.items():
@@ -312,12 +310,17 @@ def coverage_diagnostics(root: ET.Element, channel_ids: Collection[str], *, requ
                          now: datetime | None = None, days: int = 3) -> dict:
     """Summarize all selected identities while bounding the per-channel payload."""
     coverage = guide_coverage(root, channel_ids, now=now, days=days)
+    return _summarize_coverage(coverage, required_ids)
+
+
+def _summarize_coverage(coverage: dict[str, dict], required_ids: Collection[str]) -> dict:
     required = set(required_ids)
     summary = {"total_channels": len(coverage),
                "status_counts": dict(sorted(Counter(item["status"] for item in coverage.values()).items())),
                "with_current": sum(bool(item["current_programmes"]) for item in coverage.values()),
                "with_future": sum(bool(item["future_programmes"]) for item in coverage.values()),
                "gap_channels": sum(bool(item["gap_count"]) for item in coverage.values()),
+               "internal_gap_channels": sum(bool(item["internal_gap_count"]) for item in coverage.values()),
                "required_channels": len(required),
                "required_missing": sum(coverage.get(identifier, {}).get("status") != "current_and_future" for identifier in required)}
     maximum = max(1, min(int(runtime_value("epg_diagnostics_limit", 2000)), 5000))
@@ -326,7 +329,7 @@ def coverage_diagnostics(root: ET.Element, channel_ids: Collection[str], *, requ
             "summary": summary, "coverage_truncated": max(0, len(coverage) - maximum)}
 
 
-def _guide_diagnostics(path: Path, root: ET.Element, ids: Collection[str], *, required_ids: Collection[str] = (),
+def _guide_diagnostics(path: Path, coverage: dict[str, dict], *, required_ids: Collection[str] = (),
                        now: datetime, days: int, **details) -> None:
     try:
         previous = json.loads(path.read_text()) if path.is_file() else {}
@@ -335,8 +338,12 @@ def _guide_diagnostics(path: Path, root: ET.Element, ids: Collection[str], *, re
     except (OSError, ValueError):
         previous = {}
     payload = {key: previous[key] for key in ("providers",) if key in previous}
+    if details.get("status") == "projected":
+        for key in ("targeted_refresh", "targeted_channel_count", "fallback_channel_count", "clipped_programmes"):
+            if isinstance(previous.get(key), int):
+                payload[key] = previous[key]
     payload.update(details)
-    payload.update(coverage_diagnostics(root, ids, required_ids=required_ids, now=now, days=days))
+    payload.update(_summarize_coverage(coverage, required_ids))
     payload.update(generated_at=now.isoformat(), window_days=days)
     write_json_atomic(path, payload)
 
@@ -353,18 +360,34 @@ def _provider_targets(provider: EpgProvider) -> set[str] | None:
     return None
 
 
-def _targeted_providers(providers: list[EpgProvider], affected: set[str]) -> list[EpgProvider]:
-    covered = set()
+def _targeted_providers(
+    providers: list[EpgProvider], affected: set[str]
+) -> tuple[list[tuple[EpgProvider, set[str]]], list[EpgProvider]]:
     selected = []
     broad = []
     for provider in providers:
         targets = _provider_targets(provider) if isinstance(provider, EpgProvider) else None
         if targets is None:
             broad.append(provider)
-        elif targets.intersection(affected):
-            covered.update(targets.intersection(affected))
-            selected.append(provider)
-    return selected + (broad if affected - covered else [])
+        elif relevant := targets.intersection(affected):
+            selected.append((provider, relevant))
+    return selected, broad
+
+
+def _unresolved_ids(roots: list[ET.Element], base: ET.Element, requested: set[str],
+                    *, now: datetime, days: int) -> set[str]:
+    """Check actual schedules before consulting broad feeds for a targeted repair."""
+    if not roots:
+        return requested
+    repaired = merge_provider_guides([*roots, base], now=now, days=days, channel_ids=requested)
+    coverage = guide_coverage(repaired, requested, now=now, days=days)
+    # Block schedules can intentionally leave breaks between dated slots.
+    block_ids = {channel.get("id") for root in roots
+                 if root.get("data-granularity") in {"block", "series-and-block"}
+                 for channel in root.findall("channel")}
+    return {identifier for identifier, item in coverage.items()
+            if item["status"] != "current_and_future"
+            or (item["internal_gap_count"] and identifier not in block_ids)}
 
 
 def _guide_progress(callback, phase: str, details: dict) -> None:
@@ -414,7 +437,7 @@ def project_guide(source_path: Path, target_path: Path, channel_ids: Collection[
     _write_xml_atomic(target_path, candidate)
     os.utime(target_path, ns=(collection_stat.st_atime_ns, collection_stat.st_mtime_ns))
     if diagnostics_path:
-        _guide_diagnostics(diagnostics_path, candidate, channel_ids, required_ids=required_channel_ids,
+        _guide_diagnostics(diagnostics_path, coverage, required_ids=required_channel_ids,
                            now=now, days=days, status="projected", stats=asdict(stats),
                            collected_at=datetime.fromtimestamp(collected_at, timezone.utc).isoformat())
     return GuideResult("projected", stats)
@@ -519,14 +542,15 @@ def ensure_guide(
             loaded = read_xmltv_source(output_path, channel_ids=selected, now=now, days=days,
                                       inventory=old_inventory)
             loaded_stats = validate_guide_root(loaded, now=now)
-            coverage = guide_coverage(loaded, selected if selected is not None else
-                                      {item.get("id") for item in loaded.findall("channel")}, now=now, days=days)
-            missing_required = {identifier for identifier in required_channel_ids
-                                if coverage.get(identifier, {}).get("status") != "current_and_future"}
-            critical = set(runtime_value("epg_critical_channel_ids", [])) | set(required_channel_ids)
-            missing_critical = {identifier for identifier in critical.intersection(coverage)
-                                if coverage[identifier]["status"] != "current_and_future" or coverage[identifier]["internal_gap_count"] > 0}
             declared = {item.get("id") for item in loaded.findall("channel")}
+            previous_coverage = guide_coverage(loaded, selected if selected is not None else declared,
+                                               now=now, days=days)
+            missing_required = {identifier for identifier in required_channel_ids
+                                if previous_coverage.get(identifier, {}).get("status") != "current_and_future"}
+            critical = set(runtime_value("epg_critical_channel_ids", [])) | set(required_channel_ids)
+            missing_critical = {identifier for identifier in critical.intersection(previous_coverage)
+                                if previous_coverage[identifier]["status"] != "current_and_future"
+                                or previous_coverage[identifier]["internal_gap_count"] > 0}
             new_ids = set(selected or ()) - declared
             if not missing_required:
                 previous_stats = loaded_stats
@@ -540,7 +564,7 @@ def ensure_guide(
                         if old_inventory:
                             write_json_atomic(cache_dir / "channel-inventory.json", {
                                 "version": 1, "generated_at": now.isoformat(), "channels": list(old_inventory.values())})
-                    _guide_diagnostics(diagnostics_path, loaded, coverage, required_ids=required_channel_ids,
+                    _guide_diagnostics(diagnostics_path, previous_coverage, required_ids=required_channel_ids,
                                        now=now, days=days, status="fresh", stats=asdict(loaded_stats))
                     return GuideResult("fresh", loaded_stats)
                 fresh_base = loaded
@@ -549,19 +573,24 @@ def ensure_guide(
     roots = []
     provider_diagnostics = []
     selected_providers = providers if providers is not None else load_epg_providers()
+    broad = []
     if fresh_base is not None:
-        selected_providers = _targeted_providers(selected_providers, affected_ids or set())
-    requested_ids = affected_ids if fresh_base is not None else selected
+        requested_ids = affected_ids or set()
+        plan, broad = _targeted_providers(selected_providers, requested_ids)
+    else:
+        requested_ids = selected
+        plan = [(provider, selected) for provider in selected_providers]
     _guide_progress(on_progress, "planned", {"selected_channels": len(selected or ()),
-                     "targeted_channels": len(requested_ids or ()), "providers": len(selected_providers)})
+                     "targeted_channels": len(requested_ids or ()), "providers": len(plan),
+                     "fallback_providers": len(broad)})
     inventory = {}
-    for provider in selected_providers:
+
+    def collect(provider: EpgProvider, ids: set[str] | None) -> None:
         try:
-            root = (provider.fetch(client, cache_dir=cache_dir, channel_ids=requested_ids,
+            root = (provider.fetch(client, cache_dir=cache_dir, channel_ids=ids,
                                    channel_names=selected_channel_names, now=now, days=days,
                                    inventory=inventory)
                     if isinstance(provider, EpgProvider) else provider.fetch(client))
-            roots.append(root)
             diagnostic = {"id": provider.id, "status": "ok" if root.findall("programme") else "empty"}
             for attribute, key in (("data-granularity", "granularity"), ("data-origin", "origin"),
                                    ("data-cache-origin", "cache_origin"), ("data-collected-at", "collected_at"),
@@ -574,6 +603,7 @@ def ensure_guide(
                                    ("data-skipped-channels", "skipped_channels")):
                 if root.get(attribute):
                     diagnostic[key] = json.loads(root.get(attribute))
+            roots.append(root)
             provider_diagnostics.append(diagnostic)
             _guide_progress(on_progress, "provider", diagnostic)
         except Exception as exc:
@@ -581,6 +611,15 @@ def ensure_guide(
             failure = {"id": provider.id, "status": "error", "error_type": type(exc).__name__}
             provider_diagnostics.append(failure)
             _guide_progress(on_progress, "provider", failure)
+
+    for provider, ids in plan:
+        collect(provider, ids)
+    fallback_ids = set()
+    if fresh_base is not None and broad and requested_ids:
+        fallback_ids = _unresolved_ids(roots, fresh_base, requested_ids, now=now, days=days)
+        if fallback_ids:
+            for provider in broad:
+                collect(provider, fallback_ids)
     if inventory:
         cache_dir.mkdir(parents=True, exist_ok=True)
         write_json_atomic(cache_dir / "channel-inventory.json", {
@@ -606,18 +645,17 @@ def ensure_guide(
         write_json_atomic(selection_path, {"version": 2, "fingerprint": fingerprint})
         if fresh_base is not None and collection_time is not None:
             os.utime(output_path, ns=(collection_time, collection_time))
-        _guide_diagnostics(diagnostics_path, candidate, coverage, required_ids=required_channel_ids,
+        _guide_diagnostics(diagnostics_path, coverage, required_ids=required_channel_ids,
                            now=now, days=days, status="updated", stats=asdict(stats),
                            providers=provider_diagnostics, required_channels=channel_diagnostics,
                            clipped_programmes=clipped, targeted_refresh=fresh_base is not None,
-                           targeted_channel_count=len(requested_ids or ()))
+                           targeted_channel_count=len(requested_ids or ()), fallback_channel_count=len(fallback_ids))
         prune_cache(cache_dir, now=now)
         return GuideResult("updated", stats)
     except Exception as exc:
         retained = previous_stats is not None and _within_lkg(output_path, lkg_seconds)
         if retained:
-            _guide_diagnostics(diagnostics_path, loaded, selected if selected is not None else
-                               {item.get("id") for item in loaded.findall("channel")}, required_ids=required_channel_ids,
+            _guide_diagnostics(diagnostics_path, previous_coverage, required_ids=required_channel_ids,
                                now=now, days=days, status="retained", error_type=type(exc).__name__,
                                providers=provider_diagnostics, required_channel_ids=list(required_channel_ids))
         else:
