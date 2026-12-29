@@ -3,8 +3,8 @@
   "schema_version": 2,
   "guide_url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/main/guide.xml",
   "selection": "main_minus_base_reference",
-  "generated_at": "2026-12-29T00:00:13.312542+00:00",
-  "selected_channels": 250,
+  "generated_at": "2026-12-29T15:00:13.776007+00:00",
+  "selected_channels": 249,
   "required_epg_ids": [
     "FoxKids.br"
   ],
@@ -16,28 +16,28 @@
       "horizon_at": null
     },
     "608049aefa2b8ae93c2c3a63-668431d0702b9db9f817725e": {
-      "programmes": 19,
+      "programmes": 28,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-30T00:03:36+00:00"
+      "horizon_at": "2026-12-31T00:02:49+00:00"
     },
     "608049aefa2b8ae93c2c3a63-66843672a017b7e51aeb28d5": {
-      "programmes": 11,
+      "programmes": 13,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-29T18:00:00+00:00"
+      "horizon_at": "2026-12-30T18:00:00+00:00"
     },
     "608049aefa2b8ae93c2c3a63-66843849a017b7e51aeb28d7": {
-      "programmes": 11,
+      "programmes": 13,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-29T18:00:00+00:00"
+      "horizon_at": "2026-12-30T18:00:00+00:00"
     },
     "6a1610bebdf296985fd95603-644875d7af92c31f4a190bc2": {
-      "programmes": 17,
+      "programmes": 22,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-30T00:15:31+00:00"
+      "horizon_at": "2026-12-31T00:15:56+00:00"
     },
     "AgroCanal.br": {
       "programmes": 0,
@@ -63,7 +63,19 @@
       "future": false,
       "horizon_at": null
     },
+    "BMCNews.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
     "BemMaisTV.br": {
+      "programmes": 0,
+      "current": false,
+      "future": false,
+      "horizon_at": null
+    },
+    "BoasNovas.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -208,10 +220,10 @@
       "horizon_at": null
     },
     "FoxKids.br": {
-      "programmes": 136,
+      "programmes": 139,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-31T20:00:00+00:00"
+      "horizon_at": "2027-01-01T14:00:00+00:00"
     },
     "GospelCartoon.br": {
       "programmes": 0,
@@ -418,10 +430,10 @@
       "horizon_at": null
     },
     "Local.gazeta.br": {
-      "programmes": 36,
+      "programmes": 39,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-31T20:45:00+00:00"
+      "horizon_at": "2027-01-01T13:00:00+00:00"
     },
     "Local.gazetabrasil.br": {
       "programmes": 0,
@@ -633,12 +645,6 @@
       "future": false,
       "horizon_at": null
     },
-    "Local.redesupertv.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
     "Local.redeutvbrasil.br": {
       "programmes": 0,
       "current": false,
@@ -790,12 +796,6 @@
       "horizon_at": null
     },
     "Local.tvcom.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "Local.tvconecta.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1114,10 +1114,10 @@
       "horizon_at": null
     },
     "RecordTV.br": {
-      "programmes": 64,
+      "programmes": 66,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-31T20:40:00+00:00"
+      "horizon_at": "2027-01-01T12:50:00+00:00"
     },
     "RecordTVInteriorSP.br": {
       "programmes": 0,
@@ -1228,10 +1228,10 @@
       "horizon_at": null
     },
     "TVACritica.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
+      "programmes": 40,
+      "current": true,
+      "future": true,
+      "horizon_at": "2027-01-01T12:30:00+00:00"
     },
     "TVAldeia.br": {
       "programmes": 0,
@@ -1246,12 +1246,6 @@
       "horizon_at": null
     },
     "TVAlternativa.br": {
-      "programmes": 0,
-      "current": false,
-      "future": false,
-      "horizon_at": null
-    },
-    "TVArapuan.br": {
       "programmes": 0,
       "current": false,
       "future": false,
@@ -1438,10 +1432,10 @@
       "horizon_at": null
     },
     "TVSonata.br": {
-      "programmes": 37,
+      "programmes": 42,
       "current": true,
       "future": true,
-      "horizon_at": "2026-12-31T04:10:00+00:00"
+      "horizon_at": "2027-01-01T04:10:00+00:00"
     },
     "TVTerceiroAnjo.br": {
       "programmes": 0,
@@ -1515,7 +1509,7 @@
   "base_reference_channels": 392,
   "directory_catalog_reference_channels": 0,
   "excluded_by_reason": {
-    "already_in_base_reference": 68
+    "already_in_base_reference": 64
   },
   "excluded_channels": [
     {
@@ -1559,18 +1553,8 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "CanalEducacao.br",
-      "name": "Canal Educacao",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "CanalFutura.br",
       "name": "Canal Futura",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "CanalGov.br",
-      "name": "Canal Gov",
       "reason": "already_in_base_reference"
     },
     {
@@ -1784,18 +1768,8 @@
       "reason": "already_in_base_reference"
     },
     {
-      "id": "directory_catalog.canal-gov",
-      "name": "Canal Gov",
-      "reason": "already_in_base_reference"
-    },
-    {
       "id": "directory_catalog.tv-cultura",
       "name": "TV Cultura",
-      "reason": "already_in_base_reference"
-    },
-    {
-      "id": "rest_catalog_1.106",
-      "name": "TV Brasil",
       "reason": "already_in_base_reference"
     },
     {
@@ -2493,6 +2467,14 @@
       "epg_future": false
     },
     {
+      "id": "BMCNews.br",
+      "name": "BM&C News",
+      "tvg_id": "BMCNews.br",
+      "provider_id": "public_catalog",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
       "id": "Canal38.br",
       "name": "Canal 38",
       "tvg_id": "Canal38.br",
@@ -2665,14 +2647,6 @@
       "name": "Rede Seculo 21",
       "tvg_id": "RedeSeculo21.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "rest_catalog_1.29",
-      "name": "Rede Super TV",
-      "tvg_id": "Local.redesupertv.br",
-      "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
     },
@@ -2857,6 +2831,14 @@
       "name": "BDC TV",
       "tvg_id": "Local.bdctv.br",
       "provider_id": "rest_catalog_1",
+      "epg_current": false,
+      "epg_future": false
+    },
+    {
+      "id": "BoasNovas.br",
+      "name": "Boas Novas",
+      "tvg_id": "BoasNovas.br",
+      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -3377,8 +3359,8 @@
       "name": "TV A Critica",
       "tvg_id": "TVACritica.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
+      "epg_current": true,
+      "epg_future": true
     },
     {
       "id": "rest_catalog_1.94",
@@ -3417,14 +3399,6 @@
       "name": "TV Aracati",
       "tvg_id": "Local.tvaracati.br",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "TVArapuan.br",
-      "name": "TV Arapuan",
-      "tvg_id": "TVArapuan.br",
-      "provider_id": "public_catalog",
       "epg_current": false,
       "epg_future": false
     },
@@ -3537,14 +3511,6 @@
       "name": "TV Comunitaria",
       "tvg_id": "TVComunitaria.br",
       "provider_id": "public_catalog",
-      "epg_current": false,
-      "epg_future": false
-    },
-    {
-      "id": "rest_catalog_1.134",
-      "name": "TV Conecta",
-      "tvg_id": "Local.tvconecta.br",
-      "provider_id": "rest_catalog_1",
       "epg_current": false,
       "epg_future": false
     },
