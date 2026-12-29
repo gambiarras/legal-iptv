@@ -3,7 +3,7 @@
   "schema_version": 2,
   "guide_url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/main/guide.xml",
   "selection": "main_minus_base_reference",
-  "generated_at": "2026-12-28T19:39:53.642469+00:00",
+  "generated_at": "2026-12-29T00:00:13.312542+00:00",
   "selected_channels": 250,
   "required_epg_ids": [
     "FoxKids.br"
@@ -16,26 +16,26 @@
       "horizon_at": null
     },
     "608049aefa2b8ae93c2c3a63-668431d0702b9db9f817725e": {
-      "programmes": 21,
+      "programmes": 19,
       "current": true,
       "future": true,
       "horizon_at": "2026-12-30T00:03:36+00:00"
     },
     "608049aefa2b8ae93c2c3a63-66843672a017b7e51aeb28d5": {
       "programmes": 11,
-      "current": false,
+      "current": true,
       "future": true,
       "horizon_at": "2026-12-29T18:00:00+00:00"
     },
     "608049aefa2b8ae93c2c3a63-66843849a017b7e51aeb28d7": {
       "programmes": 11,
-      "current": false,
+      "current": true,
       "future": true,
       "horizon_at": "2026-12-29T18:00:00+00:00"
     },
     "6a1610bebdf296985fd95603-644875d7af92c31f4a190bc2": {
-      "programmes": 18,
-      "current": false,
+      "programmes": 17,
+      "current": true,
       "future": true,
       "horizon_at": "2026-12-30T00:15:31+00:00"
     },
@@ -208,7 +208,7 @@
       "horizon_at": null
     },
     "FoxKids.br": {
-      "programmes": 145,
+      "programmes": 136,
       "current": true,
       "future": true,
       "horizon_at": "2026-12-31T20:00:00+00:00"
@@ -418,7 +418,7 @@
       "horizon_at": null
     },
     "Local.gazeta.br": {
-      "programmes": 40,
+      "programmes": 36,
       "current": true,
       "future": true,
       "horizon_at": "2026-12-31T20:45:00+00:00"
@@ -1114,7 +1114,7 @@
       "horizon_at": null
     },
     "RecordTV.br": {
-      "programmes": 70,
+      "programmes": 64,
       "current": true,
       "future": true,
       "horizon_at": "2026-12-31T20:40:00+00:00"
@@ -1438,7 +1438,7 @@
       "horizon_at": null
     },
     "TVSonata.br": {
-      "programmes": 40,
+      "programmes": 37,
       "current": true,
       "future": true,
       "horizon_at": "2026-12-31T04:10:00+00:00"
@@ -1515,7 +1515,7 @@
   "base_reference_channels": 392,
   "directory_catalog_reference_channels": 0,
   "excluded_by_reason": {
-    "already_in_base_reference": 67
+    "already_in_base_reference": 68
   },
   "excluded_channels": [
     {
@@ -1676,6 +1676,11 @@
     {
       "id": "SonyMovies.br",
       "name": "Sony Movies",
+      "reason": "already_in_base_reference"
+    },
+    {
+      "id": "TelecineAction.br",
+      "name": "Telecine Action",
       "reason": "already_in_base_reference"
     },
     {
@@ -2172,7 +2177,7 @@
       "name": "RunTime Comédia",
       "tvg_id": "608049aefa2b8ae93c2c3a63-66843849a017b7e51aeb28d7",
       "provider_id": "extra",
-      "epg_current": false,
+      "epg_current": true,
       "epg_future": true
     },
     {
@@ -2188,7 +2193,7 @@
       "name": "RunTime Família",
       "tvg_id": "608049aefa2b8ae93c2c3a63-66843672a017b7e51aeb28d5",
       "provider_id": "extra",
-      "epg_current": false,
+      "epg_current": true,
       "epg_future": true
     },
     {
@@ -2356,7 +2361,7 @@
       "name": "MyTime Movie Network",
       "tvg_id": "6a1610bebdf296985fd95603-644875d7af92c31f4a190bc2",
       "provider_id": "rest_catalog_1",
-      "epg_current": false,
+      "epg_current": true,
       "epg_future": true
     },
     {

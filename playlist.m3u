@@ -719,6 +719,10 @@ https://run-rufb.otteravision.com/run/rufb/rufb_480.m3u8
 #EXTGRP:Filmes
 http://170.83.16.50/SONY_MOVIES/index.m3u8
 
+#EXTINF:-1 group-title="Filmes" tvg-id="TelecineAction.br" tvg-name="Telecine Action" tvg-logo="https://i.imgur.com/BHYWG0h.png", Telecine Action
+#EXTGRP:Filmes
+http://46.151.196.223:14326
+
 #EXTINF:-1 group-title="Filmes" tvg-id="TelecineCult.br" tvg-name="Telecine Cult" tvg-logo="https://i.imgur.com/6GuHXnr.png", Telecine Cult
 #EXTGRP:Filmes
 http://45.185.15.154:9080/stream/64/index.m3u8

@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-28T19:39:53.657735+00:00",
-  "total_input_channels": 555,
-  "selected_channels": 317,
+  "generated_at": "2026-12-29T00:00:13.329462+00:00",
+  "total_input_channels": 552,
+  "selected_channels": 318,
   "extra_channels": 41,
   "public_catalog_channels": 332,
-  "live_stream_catalog_channels": 182,
+  "live_stream_catalog_channels": 179,
   "contract_version": 1,
-  "catalog_input_sha256": "3ccc71f6948d7b24c976e2c252a120e656dc87b340d35d1f9e4d182c34db08c1",
+  "catalog_input_sha256": "957e0286e3f29e24bdfc97364b4a830bbd4ea6c5bbf55caaa37dfa6b4599cba5",
   "decision_counts": {
-    "transport_ineligible": 30,
+    "transport_ineligible": 27,
     "transport_policy": 1,
-    "unavailable": 167,
+    "unavailable": 166,
     "media_unconfirmed": 4,
     "deduplicated": 36,
-    "selected": 317
+    "selected": 318
   },
   "selection_decisions": [
     {
@@ -127,17 +127,6 @@
       "category_rule": ""
     },
     {
-      "id": "Caze.tv.eHXIvpZ00pI",
-      "logical_id": "Caze.tv",
-      "provider": "video_platform",
-      "group": "Esportes",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "classic-mr-bean.tv.RRRNRoHZDOM",
       "logical_id": "classic-mr-bean.tv",
       "provider": "video_platform",
@@ -149,7 +138,7 @@
       "category_rule": ""
     },
     {
-      "id": "CNNbrasil.tv.irG2FSb3Ubg",
+      "id": "CNNbrasil.tv.a0rT0MRyro4",
       "logical_id": "CNNbrasil.tv",
       "provider": "video_platform",
       "group": "Notícias",
@@ -183,17 +172,6 @@
     },
     {
       "id": "JovemPanNews.br.eTz4XgOQaAE",
-      "logical_id": "JovemPanNews.br",
-      "provider": "video_platform",
-      "group": "Notícias",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "JovemPanNews.br.mYcgraqHKn8",
       "logical_id": "JovemPanNews.br",
       "provider": "video_platform",
       "group": "Notícias",
@@ -252,17 +230,6 @@
       "logical_id": "PowerRangersTV.br",
       "provider": "video_platform",
       "group": "Infantil",
-      "reason": "transport_ineligible",
-      "phase": "eligibility",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
-      "id": "RecordNews.br.3jrZKIhw6vI",
-      "logical_id": "RecordNews.br",
-      "provider": "video_platform",
-      "group": "Notícias",
       "reason": "transport_ineligible",
       "phase": "eligibility",
       "category_origin": "",
@@ -1425,17 +1392,6 @@
       "category_rule": ""
     },
     {
-      "id": "TelecineAction.br",
-      "logical_id": "channel:feed:public_catalog%3ATelecineAction.br%3ASD",
-      "provider": "public_catalog",
-      "group": "Filmes",
-      "reason": "unavailable",
-      "phase": "validation",
-      "category_origin": "",
-      "category_reason": "",
-      "category_rule": ""
-    },
-    {
       "id": "TerraViva.br",
       "logical_id": "channel:feed:public_catalog%3ATerraViva.br%3ASD",
       "provider": "public_catalog",
@@ -2215,46 +2171,90 @@
       "category_origin": "",
       "category_reason": "",
       "category_rule": ""
+    },
+    {
+      "id": "TikTokRadioBrasil.br",
+      "logical_id": "channel:feed:public_catalog%3ATikTokRadioBrasil.br%3AHD",
+      "provider": "public_catalog",
+      "group": "Música",
+      "reason": "media_unconfirmed",
+      "phase": "proof",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "TVCultura.br",
+      "logical_id": "channel:feed:public_catalog%3ATVCultura.br%3ASD",
+      "provider": "public_catalog",
+      "group": "Variedades",
+      "reason": "media_unconfirmed",
+      "phase": "proof",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "RunTime.br",
+      "logical_id": "channel:runtime",
+      "provider": "extra",
+      "group": "Filmes",
+      "reason": "deduplicated",
+      "phase": "selection",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
+    },
+    {
+      "id": "LucasTV.br",
+      "logical_id": "channel:lucastv",
+      "provider": "extra",
+      "group": "Clássico",
+      "reason": "deduplicated",
+      "phase": "selection",
+      "category_origin": "",
+      "category_reason": "",
+      "category_rule": ""
     }
   ],
-  "decisions_truncated": 355,
+  "decisions_truncated": 352,
   "ingestion_counts": {
-    "unresolved": 5,
+    "unresolved": 7,
     "missing_media_url": 6
   },
   "source_errors": {
     "curated_text": "Incomplete curated text discovery"
   },
   "selected_before_stream_filter": 524,
-  "selected_after_stream_filter": 353,
-  "stream_filtered_channels": 171,
-  "selection_filtered_channels": 67,
+  "selected_after_stream_filter": 354,
+  "stream_filtered_channels": 170,
+  "selection_filtered_channels": 64,
   "deduplicated_channels": 36,
   "selected_by_source": {
     "extra": 13,
     "live_stream_catalog": 132,
-    "public_catalog": 172
+    "public_catalog": 173
   },
   "selected_by_provider": {
     "directory_catalog": 2,
     "extra": 13,
-    "public_catalog": 172,
+    "public_catalog": 173,
     "rest_catalog_1": 130
   },
   "timings_seconds": {
-    "fetch_extra": 0.067,
-    "fetch_public_catalog": 0.005,
+    "fetch_extra": 0.056,
+    "fetch_public_catalog": 0.004,
     "fetch_live_stream_catalog": 0.004,
-    "load_epg_aliases": 0.071,
-    "enrich_epg_metadata": 0.054,
-    "refresh_stream_status": 0.371,
-    "filter_media_proof": 0.046,
-    "select_channels": 0.043,
-    "ensure_guide": 0.243,
-    "project_guide": 0.194,
-    "render_m3u": 0.003,
-    "generate_companion": 0.037,
-    "total": 4.764
+    "load_epg_aliases": 0.055,
+    "enrich_epg_metadata": 0.057,
+    "refresh_stream_status": 0.388,
+    "filter_media_proof": 0.055,
+    "select_channels": 0.058,
+    "ensure_guide": 0.188,
+    "project_guide": 0.261,
+    "render_m3u": 0.004,
+    "generate_companion": 0.04,
+    "total": 4.912
   },
   "epg_aliases_count": 9767,
   "media_proof_required": true
