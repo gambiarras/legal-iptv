@@ -109,6 +109,23 @@ class CuratedTextTest(unittest.TestCase):
     def fetch(self, **kwargs):
         return fetch_channels(self.client, cache_dir=self.cache, now=NOW, **kwargs)
 
+    def test_delivery_failures_are_distinct_from_missing_entries_without_disclosing_urls(self):
+        for status, reason in ((404, "http_404"), (522, "http_522"), (200, "incomplete_feed")):
+            self.response.status_code = status
+            self.response.iter_content.side_effect = lambda _: iter([b"canal: Not listed\n"])
+            errors = {}
+            with self.assertLogs("legal_iptv.sources.curated_text", level="WARNING") as logs:
+                self.assertEqual(self.fetch(partial_errors=errors), [])
+            self.assertIn("reason=" + reason, logs.output[-1])
+            self.assertEqual(set(errors), {"curated_text"})
+            self.assertNotIn("https://", str(logs.output))
+            self.assertFalse(self.cache.exists() and list(self.cache.glob("*.json")))
+        self.client.session.get.side_effect = requests.Timeout(URL)
+        with self.assertLogs("legal_iptv.sources.curated_text", level="WARNING") as logs:
+            self.assertEqual(self.fetch(partial_errors={}), [])
+        self.assertIn("reason=timeout", logs.output[-1])
+        self.assertNotIn(TOKEN, str(logs.output))
+
     def test_partial_feed_selects_only_unique_reviewed_media_and_retries(self):
         other = {**ENTRY, "id": "extra.other", "match_name": "Other"}
         self.sources[0]["entries"] = [other, ENTRY]

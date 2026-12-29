@@ -56,6 +56,14 @@ class CuratedTextUnavailable(RuntimeError):
     """A required configured source has neither complete discovery nor valid LKG."""
 
 
+class _FeedHTTPError(ValueError):
+    """Keep only a validated status code, never the response or its URL."""
+
+    def __init__(self, status: int):
+        super().__init__("Curated text source request failed")
+        self.reason = f"http_{status}" if type(status) is int and 100 <= status <= 599 else "http_error"
+
+
 def load_sources() -> tuple[CuratedSource, ...]:
     values = runtime_value("curated_text_sources", [])
     if not isinstance(values, list) or len(values) > MAX_SOURCES:
@@ -243,7 +251,7 @@ def _download(client: HttpClient, url: str) -> str:
     )
     try:
         if response.status_code != 200:
-            raise ValueError("Curated text source request failed")
+            raise _FeedHTTPError(response.status_code)
         raw = response.raw
         if raw is None or not callable(getattr(raw, "read1", None)):
             raise ValueError("Curated text source cannot provide bounded streaming")
@@ -379,25 +387,33 @@ def fetch_channels(
                 degraded(0, expected, "cache_unavailable")
                 continue
             raise CuratedTextUnavailable("Curated text source cache is unavailable")
+        reason = "incomplete_feed"
+        selected = []
         try:
             selected = parse_source(
                 _download(client, source.url), source, allow_partial=allow_partial
             )
-        except (requests.RequestException, Urllib3HTTPError, OSError, ValueError, TypeError):
-            selected = []
+        except _FeedHTTPError as exc:
+            reason = exc.reason
+        except (requests.Timeout, TimeoutError):
+            reason = "timeout"
+        except (requests.RequestException, Urllib3HTTPError, OSError):
+            reason = "transport_error"
+        except (ValueError, TypeError):
+            reason = "invalid_feed"
         if len(selected) < expected:
             retained = _cached(
                 path, source, fixed_now or datetime.now(UTC), allow_partial=allow_partial
             )
             if retained and (not selected or len(retained[0]) == expected):
-                degraded(len(retained[0]), expected, "last_good")
+                degraded(len(retained[0]), expected, "last_good_" + reason)
                 channels.extend(retained[0])
                 continue
             if not allow_partial:
                 raise CuratedTextUnavailable(
                     "Curated text source has no complete usable snapshot"
                 ) from None
-            degraded(len(selected), expected, "incomplete_feed")
+            degraded(len(selected), expected, reason)
             if not selected:
                 continue
         by_id = {channel.id: channel for channel in selected}
