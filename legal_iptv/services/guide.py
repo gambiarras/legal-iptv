@@ -18,7 +18,7 @@ from tempfile import NamedTemporaryFile
 from legal_iptv.clients import HttpClient
 from legal_iptv.io import write_json_atomic
 from legal_iptv.local_config import environment_value, runtime_value
-from legal_iptv.services.epg_providers import EpgProvider, load_epg_providers
+from legal_iptv.services.epg_providers import XMLTV_LKG_SECONDS, EpgProvider, load_epg_providers
 
 logger = logging.getLogger(__name__)
 XMLTV_TIME_PATTERN = re.compile(r"^(\d{8,14})(?:\s+([+-]\d{4}|Z))?$")
@@ -339,7 +339,8 @@ def _guide_diagnostics(path: Path, coverage: dict[str, dict], *, required_ids: C
         previous = {}
     payload = {key: previous[key] for key in ("providers",) if key in previous}
     if details.get("status") == "projected":
-        for key in ("targeted_refresh", "targeted_channel_count", "fallback_channel_count", "clipped_programmes"):
+        for key in ("targeted_refresh", "targeted_channel_count", "fallback_channel_count",
+                    "recovered_empty_channels", "clipped_programmes"):
             if isinstance(previous.get(key), int):
                 payload[key] = previous[key]
     payload.update(details)
@@ -491,21 +492,32 @@ def _within_lkg(path: Path, lkg_seconds: int) -> bool:
     return modified >= datetime.now(timezone.utc) - timedelta(seconds=lkg_seconds)
 
 
+def _read_inventory(cache_dir: Path, *, now: datetime, max_age: int) -> tuple[datetime, list] | None:
+    path = cache_dir / "channel-inventory.json"
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024 * 1024:
+            return None
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        generated = datetime.fromisoformat(payload.get("generated_at", ""))
+        rows = payload.get("channels")
+        if (payload.get("version") == 1 and 0 <= (now - generated).total_seconds() < max_age
+                and isinstance(rows, list) and len(rows) <= 50_000):
+            return generated, rows
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return None
+
+
 def load_guide_inventory_aliases(cache_dir: Path):
     """Read the private factual index; its timestamp is not a playback guarantee."""
     from legal_iptv.services.epg_mapper import EPGMapping, _normalize
 
-    path = cache_dir / "channel-inventory.json"
-    if not path.is_file() or path.stat().st_size > 16 * 1024 * 1024:
+    inventory = _read_inventory(cache_dir, now=datetime.now(timezone.utc), max_age=48 * 3600)
+    if inventory is None:
         return {}
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        generated = datetime.fromisoformat(payload.get("generated_at", ""))
-        age = (datetime.now(timezone.utc) - generated).total_seconds()
-        if payload.get("version") != 1 or not 0 <= age <= 48 * 3600:
-            return {}
         candidates = defaultdict(set)
-        for item in payload.get("channels", []):
+        for item in inventory[1]:
             if not item.get("id") or not item.get("programme_count"):
                 continue
             for name in [item["id"]] + item.get("names", []):
@@ -516,6 +528,46 @@ def load_guide_inventory_aliases(cache_dir: Path):
                 if len(identifiers) == 1}
     except (OSError, ValueError, TypeError, AttributeError):
         return {}
+
+
+def _recover_indexed_programmes(
+    cache_dir: Path, missing: set[str], providers: list[EpgProvider] | None, *,
+    now: datetime, days: int, guide_mtime_ns: int,
+) -> list[ET.Element]:
+    """Repair empty declarations from a prior targeted pass without new requests."""
+    from legal_iptv.services.epg_cache import indexed_source
+
+    inventory = _read_inventory(cache_dir, now=now, max_age=XMLTV_LKG_SECONDS)
+    if inventory is None:
+        return []
+    generated, records = inventory
+    if generated.timestamp() <= guide_mtime_ns / 1_000_000_000:
+        return []
+    wanted = {item["id"] for item in records if isinstance(item, dict)
+              and isinstance(item.get("id"), str) and item["id"] in missing
+              and item.get("current") is True and item.get("future") is True}
+    if not wanted:
+        return []
+    roots = []
+    enabled = providers if providers is not None else load_epg_providers()
+    for provider in enabled:
+        if (not isinstance(provider, EpgProvider) or provider.format != "xmltv"
+                or provider.channel_ids):
+            continue
+        try:
+            source = indexed_source(cache_dir, provider.url, provider.headers, collected_at=generated)
+            if source is None:
+                continue
+            root = read_xmltv_source(source, channel_ids=wanted, now=now, days=days)
+            if root.find("programme") is not None:
+                roots.append(root)
+                coverage = guide_coverage(root, wanted, now=now, days=days)
+                if all(row["status"] == "current_and_future" and not row["internal_gap_count"]
+                       for row in coverage.values()):
+                    break
+        except Exception as exc:
+            logger.warning("Indexed XMLTV could not be reused error_type=%s", type(exc).__name__)
+    return roots
 
 
 def ensure_guide(
@@ -550,6 +602,8 @@ def ensure_guide(
     same_selection = selected is None or previous_fingerprint == fingerprint
     legacy_selection = previous_fingerprint is None
     fresh_base = None
+    empty_ids: set[str] = set()
+    recovered_roots = []
     affected_ids: set[str] | None = None
     collection_time = output_path.stat().st_mtime_ns if output_path.is_file() else None
     previous_stats = None
@@ -575,7 +629,12 @@ def ensure_guide(
                 previous_programmed_channels = len({item.get("channel") for item in loaded.findall("programme")})
             if _is_fresh(output_path, ttl_seconds):
                 affected_ids = missing_required | missing_critical | new_ids
-                if not affected_ids and (same_selection or legacy_selection):
+                empty_ids = {key for key, row in previous_coverage.items()
+                             if key in declared and key not in affected_ids and row["status"] == "missing"}
+                if not affected_ids and empty_ids and collection_time is not None:
+                    recovered_roots = _recover_indexed_programmes(
+                        cache_dir, empty_ids, providers, now=now, days=days, guide_mtime_ns=collection_time)
+                if not affected_ids and not recovered_roots and (same_selection or legacy_selection):
                     if legacy_selection:
                         cache_dir.mkdir(parents=True, exist_ok=True)
                         write_json_atomic(selection_path, {"version": 2, "fingerprint": fingerprint})
@@ -588,7 +647,7 @@ def ensure_guide(
                 fresh_base = loaded
         except (OSError, ET.ParseError, ValueError):
             logger.warning("Existing guide is invalid for the current selection/window")
-    roots = []
+    roots = recovered_roots
     provider_diagnostics = []
     selected_providers = providers if providers is not None else load_epg_providers()
     broad = []
@@ -641,7 +700,10 @@ def ensure_guide(
         fallback_ids = _unresolved_ids(roots, fresh_base, requested_ids, now=now, days=days)
         if fallback_ids:
             for provider in broad:
-                collect(provider, fallback_ids)
+                # XMLTV is already streamed in full. Keep dated programmes for
+                # selected empty declarations without broadening network requests.
+                include_empty = isinstance(provider, EpgProvider) and provider.format == "xmltv"
+                collect(provider, fallback_ids | empty_ids if include_empty else fallback_ids)
     if fresh_base is not None:
         roots.append(fresh_base)
     try:
@@ -671,7 +733,9 @@ def ensure_guide(
                            now=now, days=days, status="updated", stats=asdict(stats),
                            providers=provider_diagnostics, required_channels=channel_diagnostics,
                            clipped_programmes=clipped, targeted_refresh=fresh_base is not None,
-                           targeted_channel_count=len(requested_ids or ()), fallback_channel_count=len(fallback_ids))
+                           targeted_channel_count=len(requested_ids or ()), fallback_channel_count=len(fallback_ids),
+                           recovered_empty_channels=sum(coverage[key]["status"] != "missing"
+                                                        for key in empty_ids if key in coverage))
         prune_cache(cache_dir, now=now)
         return GuideResult("updated", stats)
     except Exception as exc:

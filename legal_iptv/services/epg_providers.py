@@ -12,6 +12,7 @@ from legal_iptv.clients import HttpClient
 from legal_iptv.local_config import environment_value, load_resource
 
 RESOURCE_NAME = "epg_providers.json"
+XMLTV_LKG_SECONDS = 21600
 SOLR_PROGRAMME_BATCH_SIZE = 5
 SOLR_PROGRAMME_PAGE_SIZE = 250
 
@@ -62,7 +63,7 @@ class EpgProvider:
                     root = json_epg_to_xmltv(json.load(source))
         else:
             with cached_source(client, self.url, cache_dir=cache_dir, ttl_seconds=1800,
-                               lkg_seconds=21600, now=now, headers=self.headers) as cached:
+                               lkg_seconds=XMLTV_LKG_SECONDS, now=now, headers=self.headers) as cached:
                 root = read_xmltv_source(cached.path, channel_ids=channel_ids, now=now,
                                          days=days, inventory=inventory)
                 root.set("data-cache-origin", cached.origin)

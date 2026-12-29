@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from legal_iptv.services.epg_cache import cached_source, prune_cache
+from legal_iptv.services.epg_cache import _cache_key, cached_source, prune_cache
 from legal_iptv.services.epg_collectors import fetch_official_schedule, fetch_mapped_schedules, parse_official_schedule_a_html, parse_official_schedule_b_html
 from legal_iptv.services.epg_providers import EpgProvider
 from legal_iptv.services.guide import ensure_guide, guide_coverage, load_guide_inventory_aliases, merge_provider_guides, parse_xmltv_time, project_guide, read_xmltv_source
@@ -33,6 +33,76 @@ def station_a_row(start='10:15', stop='12:05'):
 
 
 class GuideProjectionTest(unittest.TestCase):
+    def test_targeted_fetch_recovers_declared_empty_ids_without_more_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'guide.xml'
+            now = datetime.now(timezone.utc)
+            loaded = guide(['Current.br'], now)
+            ET.SubElement(loaded, 'channel', {'id': 'Empty.br'})
+            ET.ElementTree(loaded).write(path)
+            before = path.stat().st_mtime_ns
+            client = Mock()
+            remote = guide(['New.br', 'Empty.br', 'EmptyWest.br', 'Current.br'], now)
+            remote.find("programme[@channel='Current.br']/title").text = 'Lower priority'
+            client.get_bytes.return_value = ET.tostring(remote)
+            ids = {'Current.br', 'Empty.br', 'New.br'}
+            diag = path.with_suffix('.json')
+            ensure_guide(client, output_path=path, diagnostics_path=diag,
+                         ttl_seconds=3600, lkg_seconds=7200, min_coverage_ratio=.5,
+                         providers=[EpgProvider('xml', 'https://example.test/guide.xml')],
+                         selected_channel_ids=ids)
+            client.get_bytes.assert_called_once()
+            root = ET.parse(path).getroot()
+            self.assertEqual({p.get('channel') for p in root.findall('programme')}, ids)
+            self.assertEqual(root.find("programme[@channel='Current.br']/title").text, 'Published 0')
+            self.assertEqual(path.stat().st_mtime_ns, before)
+            self.assertEqual(json.loads(diag.read_text())['recovered_empty_channels'], 1)
+
+    def test_recent_inventory_repairs_declared_empty_id_only_with_matching_valid_cache(self):
+        for case in ('match', 'stale', 'older_index', 'removed', 'malformed', 'changed_headers',
+                     'missing', 'different_collection', 'undeclared_region', 'broken_index'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / 'guide.xml'
+                now = datetime.now(timezone.utc)
+                loaded = guide(['Current.br'], now)
+                ET.SubElement(loaded, 'channel', {'id': 'Empty.br'})
+                ET.ElementTree(loaded).write(path)
+                old = now.timestamp() - (36000 if case == 'stale' else 4800)
+                os.utime(path, (old, old))
+                before = path.stat().st_mtime_ns
+                cache = path.parent / '.epg-cache'
+                cache.mkdir()
+                provider = EpgProvider('xml', 'https://example.test/guide.xml')
+                stamp = now - timedelta(hours={'stale': 7, 'older_index': 2}.get(case, 1))
+                inventory = {'version': 1, 'generated_at': stamp.isoformat(), 'channels': [
+                    {'id': 'Empty.br', 'programme_count': 2, 'current': True, 'future': True}]}
+                index = cache / 'channel-inventory.json'
+                index.write_text('{' if case == 'broken_index' else json.dumps(inventory))
+                source = cache / (_cache_key(provider.url, None) + '.data')
+                if case != 'missing':
+                    channels = ['EmptyWest.br'] if case == 'undeclared_region' else ['Empty.br']
+                    xml = ET.tostring(guide(channels, now))
+                    source.write_bytes(xml[:-5] if case == 'malformed' else xml)
+                    fetched = stamp.timestamp() - (300 if case == 'different_collection' else 0)
+                    os.utime(source, (fetched, fetched))
+                if case == 'changed_headers':
+                    provider = EpgProvider('xml', provider.url, headers={'X-Fixture': 'new'})
+                client = Mock()
+                args = dict(output_path=path, diagnostics_path=path.with_suffix('.json'),
+                            ttl_seconds=43200, lkg_seconds=172800, min_coverage_ratio=.5,
+                            providers=[] if case == 'removed' else [provider],
+                            selected_channel_ids={'Current.br', 'Empty.br'})
+                ensure_guide(client, **args)
+                root = ET.parse(path).getroot()
+                self.assertEqual(len(root.findall("programme[@channel='Empty.br']")),
+                                 2 if case == 'match' else 0)
+                self.assertEqual(path.stat().st_mtime_ns, before)
+                client.get_bytes.assert_not_called()
+                if case == 'match':
+                    self.assertEqual(json.loads(index.read_text()), inventory)
+                    self.assertEqual(ensure_guide(client, **args).status, 'fresh')
+                    client.get_bytes.assert_not_called()
+
     def test_projection_declares_unscheduled_playlist_ids_without_programmes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'guide.xml'

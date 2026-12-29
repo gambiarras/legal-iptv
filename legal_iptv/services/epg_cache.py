@@ -95,6 +95,24 @@ def _cache_key(url: str, headers: dict | None) -> str:
     return hashlib.sha256(identity.encode()).hexdigest()
 
 
+def _source_limit(max_bytes: int) -> int:
+    cache_limit = _budget("IPTV_EPG_CACHE_MAX_BYTES", CACHE_MAX_BYTES)
+    return min(max_bytes, _budget("IPTV_EPG_UPSTREAM_MAX_BYTES", UPSTREAM_MAX_BYTES), cache_limit // 2)
+
+
+def indexed_source(cache_dir: Path, url: str, headers: dict | None, *,
+                   collected_at: datetime) -> Path | None:
+    """Only reuse the exact local response from the indexed collection."""
+    target = cache_dir / (_cache_key(url, headers) + ".data")
+    if target.is_symlink() or not target.is_file():
+        return None
+    stat = target.stat()
+    # The network cache and the inventory share the same round timestamp.
+    if abs(stat.st_mtime - collected_at.timestamp()) > 0.001:
+        return None
+    return target if 0 < stat.st_size <= _source_limit(UPSTREAM_MAX_BYTES) else None
+
+
 def _download(client: HttpClient, url: str, temporary: Path, *,
               max_bytes: int, headers: dict | None, cache_dir: Path | None,
               protected: tuple[Path, ...], now: datetime) -> None:
@@ -167,8 +185,7 @@ def cached_source(client: HttpClient, url: str, *, cache_dir: Path | None,
     actual programme interval. Download failure never refreshes its mtime.
     """
     prune_cache(cache_dir, now=now)
-    cache_limit = _budget("IPTV_EPG_CACHE_MAX_BYTES", CACHE_MAX_BYTES)
-    max_bytes = min(max_bytes, _budget("IPTV_EPG_UPSTREAM_MAX_BYTES", UPSTREAM_MAX_BYTES), cache_limit // 2)
+    max_bytes = _source_limit(max_bytes)
     target = cache_dir / (_cache_key(url, headers) + ".data") if cache_dir else None
     previous = None
     if target and target.is_file() and not target.is_symlink():
